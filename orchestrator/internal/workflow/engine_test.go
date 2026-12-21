@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -1066,6 +1067,277 @@ func TestBaselineSandboxFailureStopsBeforeProviderDispatch(t *testing.T) {
 	if !sawBaseline {
 		t.Fatalf("missing baseline-sandbox infrastructure verification event")
 	}
+}
+
+func TestUpstreamArtifactChangeReplansWithGovernance(t *testing.T) {
+	t.Run("upstream digest change requires fresh approval and preserves lineage", func(t *testing.T) {
+		repo := setupRepo(t)
+		varRoot := t.TempDir()
+		plan1 := standardPlan(2, 2)
+		plan2 := standardPlan(2, 2)
+		plan2 = append(plan2, state.TaskSpec{
+			Key:         "verify-clarified",
+			Title:       "Verify clarified behavior",
+			Skill:       "testing",
+			Objective:   "Verify the clarified requirement",
+			DependsOn:   []string{"impl"},
+			Mutating:    false,
+			WriteScope:  []string{},
+			MaxAttempts: 2,
+			HighImpact:  false,
+		})
+		for i := range plan2 {
+			if plan2[i].Skill == "release" {
+				plan2[i].DependsOn = append(plan2[i].DependsOn, "verify-clarified")
+			}
+		}
+
+		var reqCalls, implCalls, planCalls int32
+		std := standardHandler(plan1)
+		prov := &scriptedProvider{fn: func(ctx context.Context, req provider.Request) (provider.Response, error) {
+			switch req.TaskKey {
+			case "requirements":
+				n := atomic.AddInt32(&reqCalls, 1)
+				content := "Requirements v1: build the shortener."
+				if n >= 2 {
+					content = "Requirements v2: build the shortener with case-sensitive aliases."
+				}
+				return respWith(okResult("requirements captured", art("requirements.md", content)), req.Profile), nil
+			case "planning":
+				n := atomic.AddInt32(&planCalls, 1)
+				p := plan1
+				if n >= 2 {
+					p = plan2
+				}
+				res := okResult("plan ready", art("task-plan.md", "Plan artifact"))
+				res.Tasks = p
+				return respWith(res, req.Profile), nil
+			case "impl":
+				if atomic.AddInt32(&implCalls, 1) == 1 {
+					res := skill.Result{Status: "BLOCKED", Summary: "need clarification", Artifacts: []skill.ArtifactContent{}, Findings: []string{}, OpenQuestions: []string{"Should aliases be case-sensitive?"}, Tasks: []state.TaskSpec{}}
+					return respWith(res, req.Profile), nil
+				}
+			}
+			return std(ctx, req)
+		}}
+		prompter := &fakePrompter{
+			interactive: true,
+			clarifyFn: func(task string, questions []string) ([]string, error) {
+				return []string{"Treat aliases as case-sensitive."}, nil
+			},
+			approveFn: func(ApprovalPrompt) (string, string, error) {
+				return "", "", ErrNoTTY
+			},
+		}
+
+		eng := newTestEngine(t, repo, varRoot, prov, &fakeVerifier{}, prompter, false)
+		st, err := eng.Run(context.Background(), mockRunOptions(varRoot))
+		if !errors.Is(err, ErrAwaitingHuman) || st.Pending == nil || st.Pending.ApprovalKind != state.ApprovalDesign {
+			t.Fatalf("expected design approval checkpoint, err=%v pending=%+v", err, st.Pending)
+		}
+
+		eng = newTestEngine(t, repo, varRoot, prov, &fakeVerifier{}, prompter, false)
+		st = approvePending(t, eng, st)
+		st, err = eng.Resume(context.Background(), st.ID)
+		if !errors.Is(err, ErrAwaitingHuman) || st.Pending == nil || st.Pending.ApprovalKind != state.ApprovalPlan || st.Pending.Revision != 1 {
+			t.Fatalf("expected revision 1 plan approval checkpoint, err=%v pending=%+v", err, st.Pending)
+		}
+		plan1Token := st.Pending.ApprovalToken
+		plan1Subject := st.Pending.SubjectHash
+		if plan1Subject != PlanDigest(plan1) {
+			t.Fatalf("revision 1 plan subject = %s, want %s", plan1Subject, PlanDigest(plan1))
+		}
+		if got := atomic.LoadInt32(&reqCalls); got != 1 {
+			t.Fatalf("requirements calls before clarification = %d, want 1", got)
+		}
+		if got := atomic.LoadInt32(&planCalls); got != 1 {
+			t.Fatalf("planning calls before clarification = %d, want 1", got)
+		}
+
+		eng = newTestEngine(t, repo, varRoot, prov, &fakeVerifier{}, prompter, false)
+		st = approvePending(t, eng, st)
+		st, err = eng.Resume(context.Background(), st.ID)
+		if !errors.Is(err, ErrAwaitingHuman) || st.Pending == nil || st.Pending.ApprovalKind != state.ApprovalPlan || st.Pending.Revision != 2 {
+			t.Fatalf("expected fresh revision 2 plan approval checkpoint, err=%v status=%s rev=%d pending=%+v", err, st.Status, st.PlanRevision, st.Pending)
+		}
+		if st.PlanRevision != 2 || st.Pending.ApprovalToken == plan1Token || st.Pending.SubjectHash == plan1Subject || st.Pending.SubjectHash != PlanDigest(plan2) {
+			t.Fatalf("unexpected revision 2 governance state: rev=%d pending=%+v old_token=%s old_subject=%s", st.PlanRevision, st.Pending, plan1Token, plan1Subject)
+		}
+		if got := atomic.LoadInt32(&reqCalls); got != 2 {
+			t.Fatalf("requirements calls after upstream change = %d, want 2", got)
+		}
+		if got := atomic.LoadInt32(&planCalls); got != 2 {
+			t.Fatalf("planning calls after upstream change = %d, want 2", got)
+		}
+		if got := atomic.LoadInt32(&implCalls); got != 1 {
+			t.Fatalf("implementation calls before revision 2 approval = %d, want 1", got)
+		}
+		for _, key := range []string{"tests", "docs", "review", "release", "verify-clarified"} {
+			if calls := prov.CallsFor(key); len(calls) != 0 {
+				t.Fatalf("downstream task %s ran %d time(s) before revision 2 approval", key, len(calls))
+			}
+		}
+		if len(st.Approvals) != 2 {
+			t.Fatalf("approvals before revision 2 plan decision = %d, want 2 (design rev1, plan rev1)", len(st.Approvals))
+		}
+		for _, a := range st.Approvals {
+			if a.Revision != 1 {
+				t.Fatalf("unexpected revision %d approval before revision 2 decision: %+v", a.Revision, a)
+			}
+		}
+		if st.Pending.DecisionRecorded {
+			t.Fatalf("revision 2 plan checkpoint unexpectedly has a recorded decision")
+		}
+		badReq := pendingDecision(st, state.DecisionApproved)
+		badReq.Token = plan1Token
+		if _, err := eng.RecordDecision(context.Background(), badReq); !errors.Is(err, ErrApprovalUnauthorized) {
+			t.Fatalf("old revision approval token error = %v, want ErrApprovalUnauthorized", err)
+		}
+		loaded, err := state.NewStore(varRoot, st.ID).Load()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(loaded.Approvals) != 2 || loaded.Pending == nil || loaded.Pending.DecisionRecorded || loaded.Pending.Revision != 2 {
+			t.Fatalf("rejected old token changed state: approvals=%d pending=%+v", len(loaded.Approvals), loaded.Pending)
+		}
+
+		eng = newTestEngine(t, repo, varRoot, prov, &fakeVerifier{}, prompter, false)
+		st = approvePending(t, eng, st)
+		st, err = eng.Resume(context.Background(), st.ID)
+		if !errors.Is(err, ErrAwaitingHuman) || st.Pending == nil || st.Pending.ApprovalKind != state.ApprovalRelease || st.Pending.Revision != 2 {
+			t.Fatalf("expected revision 2 release checkpoint, err=%v pending=%+v", err, st.Pending)
+		}
+		if st.PlanRevision != 2 || st.PlanDigest != PlanDigest(plan2) {
+			t.Fatalf("approved plan state = rev %d digest %s, want rev 2 digest %s", st.PlanRevision, st.PlanDigest, PlanDigest(plan2))
+		}
+		if got := atomic.LoadInt32(&implCalls); got != 2 {
+			t.Fatalf("implementation calls after revision 2 approval = %d, want 2", got)
+		}
+		if calls := prov.CallsFor("verify-clarified"); len(calls) != 1 {
+			t.Fatalf("verify-clarified calls = %d, want 1 from revised graph", len(calls))
+		}
+		implCallsReq := prov.CallsFor("impl")
+		if len(implCallsReq) != 2 || !strings.Contains(implCallsReq[1].Prompt, "Plan revision: 2") {
+			t.Fatalf("revision 2 implementation prompt missing approved plan revision")
+		}
+		if len(st.Approvals) != 3 {
+			t.Fatalf("approvals before release = %d, want 3 (design rev1, plan rev1, plan rev2)", len(st.Approvals))
+		}
+
+		eng = newTestEngine(t, repo, varRoot, prov, &fakeVerifier{}, prompter, false)
+		st = approvePending(t, eng, st)
+		st, err = eng.Resume(context.Background(), st.ID)
+		if err != nil {
+			t.Fatalf("final resume: %v", err)
+		}
+		if st.Status != state.StatusCompleted || st.PlanRevision != 2 || st.Pending != nil {
+			t.Fatalf("final state = %s rev %d pending %+v", st.Status, st.PlanRevision, st.Pending)
+		}
+		if len(st.Approvals) != 4 {
+			t.Fatalf("final approvals = %d, want 4", len(st.Approvals))
+		}
+		var planApprovals, releaseApprovals int
+		for _, a := range st.Approvals {
+			switch a.Kind {
+			case state.ApprovalPlan:
+				planApprovals++
+				if a.Revision == 1 && a.SubjectHash != plan1Subject {
+					t.Fatalf("revision 1 plan approval subject changed: %+v", a)
+				}
+				if a.Revision == 2 && a.SubjectHash != PlanDigest(plan2) {
+					t.Fatalf("revision 2 plan approval subject = %s, want %s", a.SubjectHash, PlanDigest(plan2))
+				}
+			case state.ApprovalRelease:
+				releaseApprovals++
+				if a.Revision != 2 {
+					t.Fatalf("release approval revision = %d, want 2", a.Revision)
+				}
+			}
+		}
+		if planApprovals != 2 || releaseApprovals != 1 {
+			t.Fatalf("plan approvals = %d, release approvals = %d", planApprovals, releaseApprovals)
+		}
+
+		var reqArtifacts []*state.ArtifactRef
+		for i := range st.Artifacts {
+			a := &st.Artifacts[i]
+			if a.Task == "requirements" && a.Name == "requirements.md" {
+				reqArtifacts = append(reqArtifacts, a)
+			}
+		}
+		if len(reqArtifacts) != 2 || reqArtifacts[0].Digest == reqArtifacts[1].Digest || reqArtifacts[0].Path == reqArtifacts[1].Path {
+			t.Fatalf("requirements artifact lineage missing, overwritten, or unchanged: %+v", reqArtifacts)
+		}
+		if len(st.Clarifications) != 1 || len(st.Clarifications[0].Answers) != 1 || st.Clarifications[0].Answers[0] != "Treat aliases as case-sensitive." {
+			t.Fatalf("unexpected clarification history: %+v", st.Clarifications)
+		}
+		evs := readEvents(t, varRoot, st.ID)
+		foundReplan := false
+		for _, e := range evs {
+			if e.Type == state.EventReplan && e.Outcome == "scheduled" && e.Detail["reason"] == "upstream_requirements_changed" {
+				foundReplan = true
+			}
+		}
+		if !foundReplan {
+			t.Fatalf("missing upstream_requirements_changed replan event")
+		}
+		if eventCount(evs, state.EventClarification) != 2 {
+			t.Fatalf("clarification events = %d, want 2 (requested+answered)", eventCount(evs, state.EventClarification))
+		}
+	})
+
+	t.Run("upstream replanning is bounded by the configured limit", func(t *testing.T) {
+		repo := setupRepo(t)
+		varRoot := t.TempDir()
+		plan := standardPlan(2, 2)
+		std := standardHandler(plan)
+		var reqCalls, implCalls, planCalls int32
+		prov := &scriptedProvider{fn: func(ctx context.Context, req provider.Request) (provider.Response, error) {
+			switch req.TaskKey {
+			case "requirements":
+				n := atomic.AddInt32(&reqCalls, 1)
+				return respWith(okResult("requirements captured", art("requirements.md", "Requirements v"+strconv.Itoa(int(n)))), req.Profile), nil
+			case "planning":
+				atomic.AddInt32(&planCalls, 1)
+				res := okResult("plan ready", art("task-plan.md", "Plan artifact"))
+				res.Tasks = plan
+				return respWith(res, req.Profile), nil
+			case "impl":
+				atomic.AddInt32(&implCalls, 1)
+				res := skill.Result{Status: "BLOCKED", Summary: "need clarification", Artifacts: []skill.ArtifactContent{}, Findings: []string{}, OpenQuestions: []string{"Another question?"}, Tasks: []state.TaskSpec{}}
+				return respWith(res, req.Profile), nil
+			}
+			return std(ctx, req)
+		}}
+		prompter := &fakePrompter{interactive: true}
+		eng := newTestEngine(t, repo, varRoot, prov, &fakeVerifier{}, prompter, false)
+		st, err := eng.Run(context.Background(), mockRunOptions(varRoot))
+		if err == nil || st.Status != state.StatusFailed {
+			t.Fatalf("expected replan-limit failure, err=%v status=%s", err, st.Status)
+		}
+		if st.PlanRevision != 2 {
+			t.Fatalf("plan revision = %d, want 2", st.PlanRevision)
+		}
+		if got := atomic.LoadInt32(&reqCalls); got != 3 {
+			t.Fatalf("requirements calls = %d, want 3", got)
+		}
+		if got := atomic.LoadInt32(&implCalls); got != 2 {
+			t.Fatalf("implementation calls = %d, want 2", got)
+		}
+		if got := atomic.LoadInt32(&planCalls); got != 2 {
+			t.Fatalf("planning calls = %d, want 2", got)
+		}
+		evs := readEvents(t, varRoot, st.ID)
+		foundLimit := false
+		for _, e := range evs {
+			if e.Type == state.EventReplan && e.Outcome == "limit_reached" && e.Detail["reason"] == "upstream_requirements_changed" {
+				foundLimit = true
+			}
+		}
+		if !foundLimit {
+			t.Fatalf("missing upstream replan limit_reached event")
+		}
+	})
 }
 
 func TestClarificationDuringImplementationReplansUpstream(t *testing.T) {
