@@ -1,13 +1,14 @@
 .DEFAULT_GOAL := help
 SHELL := /bin/sh
 
-GRADLEW := ./gradlew
+GRADLEW := ./gradlew $(GRADLE_FLAGS)
+GRADLE_FLAGS ?=
 GO ?= go
 MODULE ?= orchestrator
 # Check-only (never rewrites files); run from orchestrator/.
 GO_LINT = test -z "$$(gofmt -l $$(find . -name '*.go' -type f -not -path './build/*'))" && $(GO) vet ./...
 
-.PHONY: help build run test test-module verify-module format lint coverage verify clean install-hooks
+.PHONY: help build run test test-module verify-module format lint coverage verify clean install-hooks smoke
 
 help: ## Display available targets
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
@@ -58,3 +59,6 @@ clean: ## Remove build artifacts (runtime data under var/ is preserved)
 install-hooks: ## Configure repository-local Git hooks
 	git config --local core.hooksPath .githooks
 	chmod +x .githooks/pre-commit .githooks/pre-push
+
+smoke: ## Run opt-in read-only real-provider smoke tests
+	cd orchestrator && RUN_PROVIDER_SMOKE=1 $(GO) test ./internal/provider -run TestProviderSmokeReadOnly -v

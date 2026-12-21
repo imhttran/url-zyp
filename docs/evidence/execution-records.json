@@ -1,0 +1,4196 @@
+{
+  "_note": "Sanitized export of the three applied workflows from the source assessment's gitignored var/workflows records. Raw provider prompts/transcripts, raw stderr/stdout, workspace copies, and approval tokens are excluded; retry feedback and raw error text are omitted here. Event detail fields are an allowlisted subset.",
+  "source": "assessment var/workflows (gitignored runtime, not committed)",
+  "metrics": {
+    "workflows": 10,
+    "terminal_workflows": 7,
+    "completed_workflows": 3,
+    "failed_workflows": 4,
+    "success_rate": 0.42857142857142855,
+    "tasks_completed": 48,
+    "tasks_failed": 3,
+    "task_success_rate": 0.9411764705882353,
+    "retry_workflows": 6,
+    "retry_events": 25,
+    "retry_frequency": 0.8571428571428571,
+    "fallback_workflows": 4,
+    "fallback_events": 20,
+    "fallback_frequency": 0.5714285714285714,
+    "rollback_workflows": 4,
+    "rollback_events": 7,
+    "rollback_frequency": 0.5714285714285714,
+    "mttr_seconds": 1587.8700518333335,
+    "recovered_count": 18,
+    "unrecovered_recoveries": 27,
+    "end_to_end_latency_seconds": 4757.526866285714,
+    "task_attempts": 107,
+    "attempts_by_origin": {
+      "CONTROLLED_FAULT": 5,
+      "REAL_PROVIDER": 102
+    },
+    "workflows_by_origin": {
+      "REAL_PROVIDER": 10
+    },
+    "controlled_fault_workflows": 2,
+    "infrastructure_failures": 0,
+    "workflow_details": [
+      {
+        "id": "20261221-035911-85ad4977",
+        "status": "failed",
+        "origin": "REAL_PROVIDER",
+        "started_at": "2026-12-21T03:59:12.136657Z",
+        "ended_at": "2026-12-21T04:12:15.033604Z",
+        "tasks_completed": 3,
+        "tasks_failed": 1,
+        "retry_events": 2,
+        "fallback_events": 0,
+        "rollback_events": 3,
+        "task_attempts": 6,
+        "attempts_by_origin": {
+          "REAL_PROVIDER": 6
+        }
+      },
+      {
+        "id": "20261221-042225-638d16a7",
+        "status": "completed",
+        "origin": "REAL_PROVIDER",
+        "started_at": "2026-12-21T04:22:26.152931Z",
+        "ended_at": "2026-12-21T04:55:37.784051Z",
+        "tasks_completed": 9,
+        "tasks_failed": 0,
+        "retry_events": 0,
+        "fallback_events": 0,
+        "rollback_events": 0,
+        "task_attempts": 10,
+        "attempts_by_origin": {
+          "REAL_PROVIDER": 10
+        }
+      },
+      {
+        "id": "20261221-050355-b29c5448",
+        "status": "failed",
+        "origin": "REAL_PROVIDER",
+        "started_at": "2026-12-21T05:03:55.254027Z",
+        "ended_at": "2026-12-21T05:11:26.256665Z",
+        "tasks_completed": 4,
+        "tasks_failed": 1,
+        "retry_events": 1,
+        "fallback_events": 0,
+        "rollback_events": 2,
+        "task_attempts": 6,
+        "attempts_by_origin": {
+          "CONTROLLED_FAULT": 1,
+          "REAL_PROVIDER": 5
+        }
+      },
+      {
+        "id": "20261221-051336-75c09348",
+        "status": "completed",
+        "origin": "REAL_PROVIDER",
+        "started_at": "2026-12-21T05:13:36.358361Z",
+        "ended_at": "2026-12-21T05:36:43.737866Z",
+        "tasks_completed": 10,
+        "tasks_failed": 0,
+        "retry_events": 3,
+        "fallback_events": 1,
+        "rollback_events": 1,
+        "task_attempts": 20,
+        "attempts_by_origin": {
+          "CONTROLLED_FAULT": 4,
+          "REAL_PROVIDER": 16
+        }
+      },
+      {
+        "id": "20261221-053743-02556682",
+        "status": "failed",
+        "origin": "REAL_PROVIDER",
+        "started_at": "2026-12-21T05:37:44.114118Z",
+        "ended_at": "2026-12-21T05:43:25.186854Z",
+        "tasks_completed": 1,
+        "tasks_failed": 0,
+        "retry_events": 1,
+        "fallback_events": 1,
+        "rollback_events": 0,
+        "task_attempts": 4,
+        "attempts_by_origin": {
+          "REAL_PROVIDER": 4
+        }
+      },
+      {
+        "id": "20261221-054711-1e696981",
+        "status": "in_progress",
+        "origin": "REAL_PROVIDER",
+        "started_at": "2026-12-21T05:47:11.718412Z",
+        "tasks_completed": 2,
+        "tasks_failed": 0,
+        "retry_events": 3,
+        "fallback_events": 3,
+        "rollback_events": 0,
+        "task_attempts": 9,
+        "attempts_by_origin": {
+          "REAL_PROVIDER": 9
+        }
+      },
+      {
+        "id": "20261221-060450-ed040baf",
+        "status": "in_progress",
+        "origin": "REAL_PROVIDER",
+        "started_at": "2026-12-21T06:04:50.831605Z",
+        "tasks_completed": 3,
+        "tasks_failed": 0,
+        "retry_events": 4,
+        "fallback_events": 4,
+        "rollback_events": 0,
+        "task_attempts": 12,
+        "attempts_by_origin": {
+          "REAL_PROVIDER": 12
+        }
+      },
+      {
+        "id": "20261221-061734-493c31ce",
+        "status": "failed",
+        "origin": "REAL_PROVIDER",
+        "started_at": "2026-12-21T06:17:35.090223Z",
+        "ended_at": "2026-12-21T06:28:34.20712Z",
+        "tasks_completed": 4,
+        "tasks_failed": 1,
+        "retry_events": 5,
+        "fallback_events": 5,
+        "rollback_events": 1,
+        "task_attempts": 15,
+        "attempts_by_origin": {
+          "REAL_PROVIDER": 15
+        }
+      },
+      {
+        "id": "20261221-062923-8946716c",
+        "status": "in_progress",
+        "origin": "REAL_PROVIDER",
+        "started_at": "2026-12-21T06:29:23.50631Z",
+        "tasks_completed": 2,
+        "tasks_failed": 0,
+        "retry_events": 3,
+        "fallback_events": 3,
+        "rollback_events": 0,
+        "task_attempts": 9,
+        "attempts_by_origin": {
+          "REAL_PROVIDER": 9
+        }
+      },
+      {
+        "id": "20261221-064026-10d2f722",
+        "status": "completed",
+        "origin": "REAL_PROVIDER",
+        "started_at": "2026-12-21T06:40:26.438322Z",
+        "ended_at": "2026-12-21T14:21:56.026543Z",
+        "tasks_completed": 10,
+        "tasks_failed": 0,
+        "retry_events": 3,
+        "fallback_events": 3,
+        "rollback_events": 0,
+        "task_attempts": 16,
+        "attempts_by_origin": {
+          "REAL_PROVIDER": 16
+        }
+      }
+    ]
+  },
+  "applied_workflows": [
+    {
+      "scenario": "A — Greenfield",
+      "request_file": "scenarios/greenfield.md",
+      "id": "20261221-042225-638d16a7",
+      "status": "completed",
+      "origin": "REAL_PROVIDER",
+      "provider": "claude",
+      "brownfield": false,
+      "fallback_enabled": true,
+      "created_at": "2026-12-21T04:22:25.976645Z",
+      "updated_at": "2026-12-21T04:55:37.778244Z",
+      "plan_revision": 1,
+      "plan_digest": "248a2a4f5b7fa0b7dc81fbc0552e5379ac92624b800c209b4fa1e9fc704bc4eb",
+      "source_fingerprint": "59f140cd97394820ab0e4d385ff55f09c1dbc49cd95ca84f11ae7e3965aa7f66",
+      "applied": {
+        "workflow_id": "20261221-042225-638d16a7",
+        "diff_hash": "7834430f6b5dea2af15c9e3249c6fbfee8b9cf58b830e325fa51e163dfeec48b",
+        "plan_revision": 1,
+        "source_fingerprint": "59f140cd97394820ab0e4d385ff55f09c1dbc49cd95ca84f11ae7e3965aa7f66",
+        "approval_at": "2026-12-21T04:55:37.761507Z",
+        "applied_at": "2026-12-21T04:58:00.132468Z"
+      },
+      "approvals": [
+        {
+          "kind": "design",
+          "task": "architecture",
+          "subject_hash": "59f4b7c8c8832c7f468baa7b516f352f16968ab10a516eb1124282e81b130d6c",
+          "revision": 1,
+          "decision": "approved",
+          "actor": "human",
+          "at": "2026-12-21T04:27:15.504601Z"
+        },
+        {
+          "kind": "plan",
+          "task": "planning",
+          "subject_hash": "248a2a4f5b7fa0b7dc81fbc0552e5379ac92624b800c209b4fa1e9fc704bc4eb",
+          "revision": 1,
+          "decision": "approved",
+          "actor": "human",
+          "at": "2026-12-21T04:34:55.52374Z"
+        },
+        {
+          "kind": "task",
+          "task": "implementation",
+          "subject_hash": "52a846d40249dc03c37a0bcb758acda0da91e8fa150baade7bec702d6d38d2ce",
+          "revision": 1,
+          "decision": "approved",
+          "actor": "human",
+          "at": "2026-12-21T04:37:02.208497Z"
+        },
+        {
+          "kind": "release",
+          "task": "release",
+          "subject_hash": "7834430f6b5dea2af15c9e3249c6fbfee8b9cf58b830e325fa51e163dfeec48b",
+          "revision": 1,
+          "decision": "approved",
+          "actor": "human",
+          "at": "2026-12-21T04:55:37.761507Z"
+        }
+      ],
+      "clarifications": [],
+      "tasks": [
+        {
+          "key": "requirements",
+          "title": "Requirements interpretation",
+          "skill": "requirements",
+          "objective": "Interpret the original request, normalize it into requirements, assumptions, and observable acceptance criteria, and raise blocking open_questions for genuine ambiguities that cannot be resolved from the request, repository, or project documents.",
+          "depends_on": [],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "757834aa7f6ecfa3a920a6390407ac8ea51020a6642eb1b857481c318d2904af"
+        },
+        {
+          "key": "architecture",
+          "title": "Architecture and design",
+          "skill": "architecture",
+          "objective": "Design the simplest maintainable solution that covers the acceptance criteria, with components, interfaces, data/persistence, failure behavior, risks, and impacted files. Use the requirements artifact and any impact analysis artifact.",
+          "depends_on": [
+            "requirements"
+          ],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "59f4b7c8c8832c7f468baa7b516f352f16968ab10a516eb1124282e81b130d6c"
+        },
+        {
+          "key": "planning",
+          "title": "Task decomposition",
+          "skill": "planning",
+          "objective": "Decompose the requirements and design into a validated dependency graph of implementation, testing, documentation, review, and release tasks with canonical skills, stable keys, write scopes, retry budgets, and high-impact flags.",
+          "depends_on": [
+            "architecture"
+          ],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "4c9929dee0caef82755ba4077eaa65c4ce80a6bb1d01e381e3d227e66c457e30"
+        },
+        {
+          "key": "implementation",
+          "title": "Implement URL shortener core",
+          "skill": "implementation",
+          "objective": "Implement the approved design in com.example.assessment.shortener.link: Link, LinkUrls, CodeGenerator, FileMover, LinkStore, LinkController (including explicit HEAD mapping) and LinkConfig. Add the three application.properties settings (storage path, fail-on-trailing-tokens, 32KB response header limit). Meet FR1-FR4 and NFR1-NFR4: manual validation, strict store loading with startup failure on corrupt content, flushed temp file plus atomic move, publish state only after commit, one monitor for mutations, bounded collision retry, injected Clock. Point ShortenerApplicationTests at a temporary store path. No new dependencies, build file changes or SpotBugs/Spotless suppressions.",
+          "depends_on": [
+            "architecture"
+          ],
+          "mutating": true,
+          "write_scope": [
+            "shortener/src/main/",
+            "shortener/src/test/java/com/example/assessment/shortener/ShortenerApplicationTests.java"
+          ],
+          "max_attempts": 2,
+          "high_impact": true,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "19e74e27481567565312659f07b42fb01e1a18687c0a78aa6e3b603b184a20b6"
+        },
+        {
+          "key": "testing",
+          "title": "Test URL shortener behavior",
+          "skill": "testing",
+          "objective": "Add JUnit 5 LinkStoreTest and LinkApiTest covering every acceptance criterion: success, validation (2048/2049 boundary, malformed JSON, trailing tokens), redirect, HEAD and click accounting, stats, long non-ASCII redirect, restart persistence, concurrent creates and clicks, forced collision and retry exhaustion, every corrupt-store variant with bytes unchanged, and deterministic failed writes on create and click with no paths or traces in the 500 body. Use temporary directories, loopback only and bounded waits. Change shortener/src/main/ only to fix a defect shown by a failing test, and report each such fix. All module quality gates must pass.",
+          "depends_on": [
+            "implementation"
+          ],
+          "mutating": true,
+          "write_scope": [
+            "shortener/src/"
+          ],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "6995906943d3155256eaf18981d01c78706b5ae5919f42e4425a7bbbe958f0c6"
+        },
+        {
+          "key": "documentation",
+          "title": "Document API and usage",
+          "skill": "documentation",
+          "objective": "Write shortener/openapi.yaml for POST /api/links, GET /{code} and GET /api/links/{code}/stats, with schemas (nullable lastAccessedAt) and statuses 201, 302, 200, 400, 404 and 500. Write shortener/README.md covering build, run on port 8082, the shortener.storage-path property and where its relative default resolves, example requests and known limitations (no auth or rate limiting, open redirect by design, single instance, full-file rewrite). Document only behavior present in the code and tests.",
+          "depends_on": [
+            "testing"
+          ],
+          "mutating": true,
+          "write_scope": [
+            "shortener/openapi.yaml",
+            "shortener/README.md"
+          ],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "684f7d78b188475583bf2492666253631362553007b7724b0008605ded331b29"
+        },
+        {
+          "key": "review-correctness",
+          "title": "Independent correctness review",
+          "skill": "review",
+          "objective": "Read-only review of the shortener code, tests and docs against the requirements and design: acceptance criteria, click accounting and HEAD handling, concurrency, atomic persistence and rollback on failed writes, restart and corrupt-store behavior, collision retry, test adequacy and determinism, and agreement of openapi.yaml and README with actual behavior. Report findings with severity and file and line; state clearly whether any blocks release.",
+          "depends_on": [
+            "documentation"
+          ],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "APPROVED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "2335e2c15ed4f86513ffdc6ebbff673098c24893763756b53564bfd52ffc3fc0"
+        },
+        {
+          "key": "review-security",
+          "title": "Independent security review",
+          "skill": "review",
+          "objective": "Read-only security review of the shortener: URL validation bypasses, header injection through Location, Host-derived shortUrl, error responses leaking paths or traces, code generation predictability, storage path and temp-file handling, permissions and symlinks, request size and resource exhaustion, and accepted limitations (no auth or rate limiting, open redirect by design). Separate defects from accepted in-scope limitations and state clearly whether any finding blocks release.",
+          "depends_on": [
+            "documentation"
+          ],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "APPROVED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "c9ad87b92ed41f0abff7a9211e4f21640cce4a6cdc14cbab2a8970d466f9605b"
+        },
+        {
+          "key": "release",
+          "title": "Release readiness assessment",
+          "skill": "release",
+          "objective": "Read-only join of both reviews and all prior tasks: confirm acceptance criteria coverage, the observed verification results, resolution or acceptance of review findings, that changes stay within the declared write scopes with no protected files touched, and that no build outputs or runtime state are in the tree. Report readiness, residual risks and provenance (label mock or controlled-fault runs). Do not commit, push or deploy.",
+          "depends_on": [
+            "implementation",
+            "testing",
+            "documentation",
+            "review-correctness",
+            "review-security"
+          ],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": true,
+          "revision": 1,
+          "status": "done",
+          "attempts": 2,
+          "result_status": "READY",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "102249b9a63b57a7a2d145f21f7785d73cb84e68ebd5ee6b9b6765d95350e7b0"
+        }
+      ],
+      "artifacts": [
+        {
+          "task": "requirements",
+          "name": "requirements.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "c25b0b77d58f7cbd30f916500603c691f002187489356694c98e80443c860a64",
+          "size": 6195,
+          "created_at": "2026-12-21T04:24:31.681964Z"
+        },
+        {
+          "task": "architecture",
+          "name": "design.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "fb96f75b452f3def18e3581ecfc818a0a6feebba231a521de03c99dc1d3e9e4d",
+          "size": 9019,
+          "created_at": "2026-12-21T04:25:37.456631Z"
+        },
+        {
+          "task": "planning",
+          "name": "task-plan.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "d5d1dc90920468499d6d0deddb0e6fe27205abe2a3057d0b1222edbd879716ae",
+          "size": 1172,
+          "created_at": "2026-12-21T04:27:45.246637Z"
+        },
+        {
+          "task": "implementation",
+          "name": "implementation-notes.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "e31f8b0edbb8630147b27d31551e1b94d6e61c3017d854eb43e411f8d870eb14",
+          "size": 1277,
+          "created_at": "2026-12-21T04:36:22.868148Z"
+        },
+        {
+          "task": "testing",
+          "name": "testing-notes.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "780384bcf05718b49861682aa40610b0c12c9e181d736e238b09333dc8afb0cf",
+          "size": 1108,
+          "created_at": "2026-12-21T04:39:48.998018Z"
+        },
+        {
+          "task": "documentation",
+          "name": "documentation-notes.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "4779e84aae7630254a685fa24988b4c23427080ce92eb8bbf0c32f38a85808cf",
+          "size": 806,
+          "created_at": "2026-12-21T04:40:41.021347Z"
+        },
+        {
+          "task": "review-correctness",
+          "name": "review-correctness.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "7c48c32372ace34dd54aa99e376e747731036b53ec238bf041f2b9a1f90b3009",
+          "size": 1465,
+          "created_at": "2026-12-21T04:42:23.863002Z"
+        },
+        {
+          "task": "review-security",
+          "name": "security-review.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "692fb3c20f26390982a7cc5f0d86355e6ede2ef775e98920d480cb5534c111c0",
+          "size": 4827,
+          "created_at": "2026-12-21T04:42:23.914341Z"
+        },
+        {
+          "task": "release",
+          "name": "release-readiness.json",
+          "revision": 1,
+          "attempt": 2,
+          "digest": "642371a7649320947f4d40aa571b533d47d57e7a6d786d33778e0613233393e2",
+          "size": 1922,
+          "created_at": "2026-12-21T04:54:10.981713Z"
+        },
+        {
+          "task": "release",
+          "name": "release-summary.md",
+          "revision": 1,
+          "attempt": 2,
+          "digest": "e993d7a79bb4525c4f5cc5efcbc1aed057ea4f54c1d0b2325cb250088b40cac0",
+          "size": 3500,
+          "created_at": "2026-12-21T04:54:10.986365Z"
+        }
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "time": "2026-12-21T04:22:26.152931Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "provider": "claude",
+            "brownfield": false,
+            "fallback_enabled": true
+          }
+        },
+        {
+          "seq": 2,
+          "time": "2026-12-21T04:23:58.596239Z",
+          "actor": "engine",
+          "type": "verification",
+          "outcome": "passed",
+          "detail": {
+            "stage": "baseline-sandbox",
+            "command": "./gradlew --offline --no-daemon --version && make verify-module MODULE=shortener",
+            "duration_ms": 6451,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 3,
+          "time": "2026-12-21T04:23:58.613236Z",
+          "actor": "engine",
+          "task": "requirements",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "requirements"
+          }
+        },
+        {
+          "seq": 4,
+          "time": "2026-12-21T04:24:31.697627Z",
+          "actor": "engine",
+          "task": "requirements",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "duration_ms": 32996,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 5
+          }
+        },
+        {
+          "seq": 5,
+          "time": "2026-12-21T04:24:31.707725Z",
+          "actor": "engine",
+          "task": "architecture",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "architecture"
+          }
+        },
+        {
+          "seq": 6,
+          "time": "2026-12-21T04:25:37.472455Z",
+          "actor": "human",
+          "task": "architecture",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "requested",
+          "detail": {
+            "kind": "design",
+            "revision": 1,
+            "subject_hash": "59f4b7c8c8832c7f468baa7b516f352f16968ab10a516eb1124282e81b130d6c"
+          }
+        },
+        {
+          "seq": 7,
+          "time": "2026-12-21T04:27:10.278022Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "awaiting_human"
+          }
+        },
+        {
+          "seq": 8,
+          "time": "2026-12-21T04:27:15.50462Z",
+          "actor": "human",
+          "task": "architecture",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "approved",
+          "detail": {
+            "kind": "design",
+            "revision": 1,
+            "subject_hash": "59f4b7c8c8832c7f468baa7b516f352f16968ab10a516eb1124282e81b130d6c"
+          }
+        },
+        {
+          "seq": 9,
+          "time": "2026-12-21T04:27:15.521566Z",
+          "actor": "engine",
+          "task": "architecture",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "model": "claude-sonnet-5-5",
+            "provider": "claude"
+          }
+        },
+        {
+          "seq": 10,
+          "time": "2026-12-21T04:27:15.529609Z",
+          "actor": "engine",
+          "task": "planning",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "planning"
+          }
+        },
+        {
+          "seq": 11,
+          "time": "2026-12-21T04:27:45.264344Z",
+          "actor": "human",
+          "task": "planning",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "requested",
+          "detail": {
+            "kind": "plan",
+            "revision": 1,
+            "subject_hash": "248a2a4f5b7fa0b7dc81fbc0552e5379ac92624b800c209b4fa1e9fc704bc4eb"
+          }
+        },
+        {
+          "seq": 12,
+          "time": "2026-12-21T04:34:55.523751Z",
+          "actor": "human",
+          "task": "planning",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "approved",
+          "detail": {
+            "kind": "plan",
+            "revision": 1,
+            "subject_hash": "248a2a4f5b7fa0b7dc81fbc0552e5379ac92624b800c209b4fa1e9fc704bc4eb"
+          }
+        },
+        {
+          "seq": 13,
+          "time": "2026-12-21T04:34:55.543915Z",
+          "actor": "engine",
+          "task": "planning",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "plan_revision": 1
+          }
+        },
+        {
+          "seq": 14,
+          "time": "2026-12-21T04:34:55.553955Z",
+          "actor": "engine",
+          "task": "implementation",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "implementation"
+          }
+        },
+        {
+          "seq": 15,
+          "time": "2026-12-21T04:36:22.768357Z",
+          "actor": "engine",
+          "task": "implementation",
+          "attempt": 1,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "verify-module",
+            "command": "make verify-module MODULE=shortener",
+            "duration_ms": 6851,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 16,
+          "time": "2026-12-21T04:36:22.883368Z",
+          "actor": "human",
+          "task": "implementation",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "requested",
+          "detail": {
+            "kind": "task",
+            "revision": 1,
+            "subject_hash": "52a846d40249dc03c37a0bcb758acda0da91e8fa150baade7bec702d6d38d2ce"
+          }
+        },
+        {
+          "seq": 17,
+          "time": "2026-12-21T04:37:02.208535Z",
+          "actor": "human",
+          "task": "implementation",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "approved",
+          "detail": {
+            "kind": "task",
+            "revision": 1,
+            "subject_hash": "52a846d40249dc03c37a0bcb758acda0da91e8fa150baade7bec702d6d38d2ce"
+          }
+        },
+        {
+          "seq": 18,
+          "time": "2026-12-21T04:37:02.379923Z",
+          "actor": "engine",
+          "task": "implementation",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 4
+          }
+        },
+        {
+          "seq": 19,
+          "time": "2026-12-21T04:37:02.388573Z",
+          "actor": "engine",
+          "task": "testing",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "testing"
+          }
+        },
+        {
+          "seq": 20,
+          "time": "2026-12-21T04:39:48.92325Z",
+          "actor": "engine",
+          "task": "testing",
+          "attempt": 1,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "verify-module",
+            "command": "make verify-module MODULE=shortener",
+            "duration_ms": 9577,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 21,
+          "time": "2026-12-21T04:39:49.076648Z",
+          "actor": "engine",
+          "task": "testing",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "duration_ms": 154048,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 5
+          }
+        },
+        {
+          "seq": 22,
+          "time": "2026-12-21T04:39:49.084668Z",
+          "actor": "engine",
+          "task": "documentation",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "documentation"
+          }
+        },
+        {
+          "seq": 23,
+          "time": "2026-12-21T04:40:40.921399Z",
+          "actor": "engine",
+          "task": "documentation",
+          "attempt": 1,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "verify-module",
+            "command": "make verify-module MODULE=shortener",
+            "duration_ms": 9993,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 24,
+          "time": "2026-12-21T04:40:41.094896Z",
+          "actor": "engine",
+          "task": "documentation",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "duration_ms": 39073,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 1
+          }
+        },
+        {
+          "seq": 25,
+          "time": "2026-12-21T04:40:41.102851Z",
+          "actor": "engine",
+          "task": "review-correctness",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "review"
+          }
+        },
+        {
+          "seq": 26,
+          "time": "2026-12-21T04:40:41.110891Z",
+          "actor": "engine",
+          "task": "review-security",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "review"
+          }
+        },
+        {
+          "seq": 27,
+          "time": "2026-12-21T04:40:48.251588Z",
+          "actor": "engine",
+          "type": "workflow_stopped",
+          "outcome": "stopped",
+          "detail": {
+            "reason": "signal"
+          }
+        },
+        {
+          "seq": 28,
+          "time": "2026-12-21T04:41:18.498135Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "stopped"
+          }
+        },
+        {
+          "seq": 29,
+          "time": "2026-12-21T04:41:18.538846Z",
+          "actor": "engine",
+          "task": "review-correctness",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "review"
+          }
+        },
+        {
+          "seq": 30,
+          "time": "2026-12-21T04:41:18.547647Z",
+          "actor": "engine",
+          "task": "review-security",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "review"
+          }
+        },
+        {
+          "seq": 31,
+          "time": "2026-12-21T04:42:23.881006Z",
+          "actor": "engine",
+          "task": "review-correctness",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "APPROVED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "APPROVED",
+            "duration_ms": 65196,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 7
+          }
+        },
+        {
+          "seq": 32,
+          "time": "2026-12-21T04:42:23.930123Z",
+          "actor": "engine",
+          "task": "review-security",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "APPROVED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "APPROVED",
+            "duration_ms": 47695,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 8
+          }
+        },
+        {
+          "seq": 33,
+          "time": "2026-12-21T04:42:23.940183Z",
+          "actor": "engine",
+          "task": "release",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "release"
+          }
+        },
+        {
+          "seq": 34,
+          "time": "2026-12-21T04:43:22.050212Z",
+          "actor": "engine",
+          "task": "release",
+          "attempt": 1,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "make verify",
+            "duration_ms": 12161,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 35,
+          "time": "2026-12-21T04:43:22.091234Z",
+          "actor": "engine",
+          "task": "release",
+          "attempt": 1,
+          "type": "policy",
+          "outcome": "violation",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "reason": "provider permission denial during task: Grep; Glob"
+          }
+        },
+        {
+          "seq": 36,
+          "time": "2026-12-21T04:43:22.096407Z",
+          "actor": "engine",
+          "task": "release",
+          "attempt": 1,
+          "type": "task_failed",
+          "outcome": "policy",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "reason": "provider permission denial during task: Grep; Glob"
+          }
+        },
+        {
+          "seq": 37,
+          "time": "2026-12-21T04:43:22.105569Z",
+          "actor": "engine",
+          "type": "workflow_failed",
+          "outcome": "failed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "reason": "provider policy failure in task release: provider permission denial during task: Grep; Glob"
+          }
+        },
+        {
+          "seq": 38,
+          "time": "2026-12-21T04:53:19.097014Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "failed",
+            "recovery": "failed_task_retry"
+          }
+        },
+        {
+          "seq": 39,
+          "time": "2026-12-21T04:53:19.124294Z",
+          "actor": "engine",
+          "task": "release",
+          "attempt": 2,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "release"
+          }
+        },
+        {
+          "seq": 40,
+          "time": "2026-12-21T04:54:10.960923Z",
+          "actor": "engine",
+          "task": "release",
+          "attempt": 2,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "make verify",
+            "duration_ms": 12058,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 41,
+          "time": "2026-12-21T04:54:11.015279Z",
+          "actor": "human",
+          "task": "release",
+          "attempt": 2,
+          "type": "approval",
+          "outcome": "requested",
+          "detail": {
+            "kind": "release",
+            "revision": 1,
+            "subject_hash": "7834430f6b5dea2af15c9e3249c6fbfee8b9cf58b830e325fa51e163dfeec48b"
+          }
+        },
+        {
+          "seq": 42,
+          "time": "2026-12-21T04:55:33.432908Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "awaiting_human"
+          }
+        },
+        {
+          "seq": 43,
+          "time": "2026-12-21T04:55:37.761521Z",
+          "actor": "human",
+          "task": "release",
+          "attempt": 2,
+          "type": "approval",
+          "outcome": "approved",
+          "detail": {
+            "kind": "release",
+            "revision": 1,
+            "subject_hash": "7834430f6b5dea2af15c9e3249c6fbfee8b9cf58b830e325fa51e163dfeec48b"
+          }
+        },
+        {
+          "seq": 44,
+          "time": "2026-12-21T04:55:37.774288Z",
+          "actor": "engine",
+          "task": "release",
+          "attempt": 2,
+          "type": "task_completed",
+          "outcome": "READY",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "model": "claude-sonnet-5-5",
+            "provider": "claude"
+          }
+        },
+        {
+          "seq": 45,
+          "time": "2026-12-21T04:55:37.784051Z",
+          "actor": "engine",
+          "type": "workflow_completed",
+          "outcome": "completed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "release_subject_hash": "7834430f6b5dea2af15c9e3249c6fbfee8b9cf58b830e325fa51e163dfeec48b"
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "B — Brownfield",
+      "request_file": "scenarios/brownfield.md",
+      "id": "20261221-051336-75c09348",
+      "status": "completed",
+      "origin": "REAL_PROVIDER",
+      "provider": "claude",
+      "brownfield": true,
+      "fallback_enabled": true,
+      "created_at": "2026-12-21T05:13:36.158008Z",
+      "updated_at": "2026-12-21T05:36:43.7337Z",
+      "plan_revision": 2,
+      "plan_digest": "f3642ea017d5c98073e355c5210028b4fb511fed6cbc56bdb5e8587aa96dae14",
+      "source_fingerprint": "daede526881c3dfb37ff4f3b91897888fe04a20e387fcdc2375f368ebc6cf4c4",
+      "applied": {
+        "workflow_id": "20261221-051336-75c09348",
+        "diff_hash": "6d9fa48d220091fe6e6f64837eb202bb8a8550b90ec53bfd201509b58169f68c",
+        "plan_revision": 2,
+        "source_fingerprint": "daede526881c3dfb37ff4f3b91897888fe04a20e387fcdc2375f368ebc6cf4c4",
+        "approval_at": "2026-12-21T05:36:43.627153Z",
+        "applied_at": "2026-12-21T05:36:49.912072Z"
+      },
+      "approvals": [
+        {
+          "kind": "design",
+          "task": "architecture",
+          "subject_hash": "11b632384379bded0b96a87d847dc7132f8ef0208796328543f3761871d8ed07",
+          "revision": 1,
+          "decision": "approved",
+          "actor": "human",
+          "at": "2026-12-21T05:18:17.538119Z"
+        },
+        {
+          "kind": "plan",
+          "task": "planning",
+          "subject_hash": "874922c9f9ea95a75e063cf8ed6475ab44df86ddd4fad3a2a396d8dbaa331a46",
+          "revision": 1,
+          "decision": "approved",
+          "actor": "human",
+          "at": "2026-12-21T05:22:12.175759Z"
+        },
+        {
+          "kind": "task",
+          "task": "implement-shortener",
+          "subject_hash": "338b1d0d8f62a2e94008c7c610504d638b723ad0b6634c226fe19673ae6aa7e4",
+          "revision": 1,
+          "decision": "approved",
+          "actor": "human",
+          "at": "2026-12-21T05:23:42.537705Z"
+        },
+        {
+          "kind": "plan",
+          "task": "planning",
+          "subject_hash": "9d8d3a4bb5f695bb87d4b6245fc14902365fe8c07c34743f5aa4283e83a7fc4f",
+          "revision": 2,
+          "decision": "rejected",
+          "feedback": "Preserve the previously approved high-impact classification for the implementation task; replanning must not silently downgrade existing approval requirements. Reuse previously verified work wherever possible and make only changes justified by concrete findings. Regenerate the plan within the existing attempt budget and request approval. Do not modify the orchestrator, source baseline, or security policies during this workflow.",
+          "actor": "human",
+          "at": "2026-12-21T05:31:13.135974Z"
+        },
+        {
+          "kind": "plan",
+          "task": "planning",
+          "subject_hash": "f3642ea017d5c98073e355c5210028b4fb511fed6cbc56bdb5e8587aa96dae14",
+          "revision": 2,
+          "decision": "approved",
+          "actor": "human",
+          "at": "2026-12-21T05:32:17.224455Z"
+        },
+        {
+          "kind": "task",
+          "task": "implement-shortener",
+          "subject_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "revision": 2,
+          "decision": "approved",
+          "actor": "human",
+          "at": "2026-12-21T05:33:22.403811Z"
+        },
+        {
+          "kind": "release",
+          "task": "release-shortener",
+          "subject_hash": "6d9fa48d220091fe6e6f64837eb202bb8a8550b90ec53bfd201509b58169f68c",
+          "revision": 2,
+          "decision": "approved",
+          "actor": "human",
+          "at": "2026-12-21T05:36:43.627153Z"
+        }
+      ],
+      "clarifications": [],
+      "tasks": [
+        {
+          "key": "requirements",
+          "title": "Requirements interpretation",
+          "skill": "requirements",
+          "objective": "Interpret the original request, normalize it into requirements, assumptions, and observable acceptance criteria, and raise blocking open_questions for genuine ambiguities that cannot be resolved from the request, repository, or project documents.",
+          "depends_on": [],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "f41bbb86ad132a3b5d9d6be1cce27c4f77cf338ad83960d722818c340133947f"
+        },
+        {
+          "key": "impact",
+          "title": "Brownfield impact analysis",
+          "skill": "architecture",
+          "objective": "Analyze the existing repository for the requested change: identify impacted modules, files, APIs, data flows, tests, and risks before design. Do not edit files.",
+          "depends_on": [],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "ef99761f9f91bdcc07f55bfc17a7128b1bf783e11fa51c2873efab4d5221e3dd"
+        },
+        {
+          "key": "architecture",
+          "title": "Architecture and design",
+          "skill": "architecture",
+          "objective": "Design the simplest maintainable solution that covers the acceptance criteria, with components, interfaces, data/persistence, failure behavior, risks, and impacted files. Use the requirements artifact and any impact analysis artifact.",
+          "depends_on": [
+            "requirements",
+            "impact"
+          ],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "11b632384379bded0b96a87d847dc7132f8ef0208796328543f3761871d8ed07"
+        },
+        {
+          "key": "planning",
+          "title": "Task decomposition",
+          "skill": "planning",
+          "objective": "Decompose the requirements and design into a validated dependency graph of implementation, testing, documentation, review, and release tasks with canonical skills, stable keys, write scopes, retry budgets, and high-impact flags.",
+          "depends_on": [
+            "architecture"
+          ],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 2,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "9b806823e74c99b01007473a6e7f3f00c059a61c309d9926afc43508f6a38e8a"
+        },
+        {
+          "key": "implement-shortener",
+          "title": "Confirm redirect fix and alias implementation",
+          "skill": "implementation",
+          "objective": "Reuse the checkpointed implementation. Check LinkController and LinkStore against requirements R1, R2 and the design: Location is the stored URL's UTF-8 bytes with no NFC normalization; URLs that cannot be encoded as UTF-8 are rejected; alias validation, reserved name error, 409 and atomic alias create work; behavior without alias is unchanged. The replan feedback is a controlled fault with no concrete defect. Change code only for a concrete, reproducible gap, and otherwise leave the files unchanged and say so.",
+          "depends_on": [
+            "architecture"
+          ],
+          "mutating": true,
+          "write_scope": [
+            "shortener/src/main/java/com/example/assessment/shortener/link/LinkController.java",
+            "shortener/src/main/java/com/example/assessment/shortener/link/LinkStore.java"
+          ],
+          "max_attempts": 2,
+          "high_impact": true,
+          "revision": 2,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "5e0089c6bfc70544201a414bbb5be9a62709b8aa5be074ea8172ff8afecd1b46"
+        },
+        {
+          "key": "test-shortener",
+          "title": "Confirm regression and alias tests",
+          "skill": "testing",
+          "objective": "Reuse the existing JUnit 5 tests in LinkApiTest and LinkStoreTest. Check that they cover the decomposed-character and U+0958 regressions, valid, invalid and duplicate aliases, persistence across restart, concurrent alias and generated creation, failed writes and existing behavior. Add or fix a test only for a concrete coverage gap. Do not weaken or disable existing tests. Verification is `make verify-module MODULE=shortener`; report only observed results.",
+          "depends_on": [
+            "implement-shortener"
+          ],
+          "mutating": true,
+          "write_scope": [
+            "shortener/src/test/java/com/example/assessment/shortener/link/LinkApiTest.java",
+            "shortener/src/test/java/com/example/assessment/shortener/link/LinkStoreTest.java"
+          ],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 2,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "b4ab2f191c5f52bde0d3846be9979ae82e0104c7f91eea4cd467b059fd532f9b"
+        },
+        {
+          "key": "document-shortener",
+          "title": "Confirm API and usage documentation",
+          "skill": "documentation",
+          "objective": "Reuse the existing updates to shortener/openapi.yaml and shortener/README.md. Check them against the implemented behavior: optional alias, pattern, reserved name error, 400 and 409, Location encoding without normalization, usage example and the name-squatting limitation. Edit only to correct a concrete mismatch.",
+          "depends_on": [
+            "test-shortener"
+          ],
+          "mutating": true,
+          "write_scope": [
+            "shortener/openapi.yaml",
+            "shortener/README.md"
+          ],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 2,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "837a5ea9fde01cd87de8f964be8c1bddcef81c254c9829347c68390b397158a8"
+        },
+        {
+          "key": "review-correctness",
+          "title": "Independent correctness and compatibility review",
+          "skill": "review",
+          "objective": "Read-only review in a fresh context of the cumulative diff since baseline against the request, R1, R2 and N1 to N5: redirect byte fidelity and header bound, alias atomicity and collisions, 400 and 409 precedence, backward compatibility of the store file and API, and whether tests and documentation match behavior. Report concrete findings with file and line; separate blocking from non-blocking.",
+          "depends_on": [
+            "document-shortener"
+          ],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 2,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "APPROVED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "ecc3b6722ccd5aaa7df37ed0d12546eca879c0c232dba3e918a897379b1f977c"
+        },
+        {
+          "key": "review-security",
+          "title": "Independent security review",
+          "skill": "review",
+          "objective": "Read-only review in a fresh context of input validation and trust boundaries: Location header injection through control or non-ASCII characters, alias route shadowing such as /error, unpaired surrogates, safe error responses, and resource or squatting risks. Report concrete findings with file and line; separate blocking from accepted existing limitations.",
+          "depends_on": [
+            "document-shortener"
+          ],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 2,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "APPROVED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "5045d4e116c9145f6819d81ea9015d59697016612ddfeec01bd9c0f1d20dddda"
+        },
+        {
+          "key": "release-shortener",
+          "title": "Release readiness assessment",
+          "skill": "release",
+          "objective": "Read-only readiness check after both reviews: confirm the acceptance criteria are met using the orchestrator's verification results and review findings, confirm changes stay within the declared write scopes with no protected files touched, label the injected review fault as a controlled fault, and list residual risks. Do not commit, push, tag or deploy.",
+          "depends_on": [
+            "implement-shortener",
+            "test-shortener",
+            "document-shortener",
+            "review-correctness",
+            "review-security"
+          ],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 2,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "READY",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "f5231c516621b9e5124dac66c016439a2b5d031dc798f8b0401615eeafa8a290"
+        }
+      ],
+      "artifacts": [
+        {
+          "task": "requirements",
+          "name": "requirements.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "fe10ad76b63869d4ba68d25668ff0cea29d7d38dbd3f07f02f0dfc5dad9d9103",
+          "size": 5685,
+          "created_at": "2026-12-21T05:16:33.943028Z"
+        },
+        {
+          "task": "impact",
+          "name": "impact-analysis.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "8d4526ad9899318f33aa3ad61ae583b16076b71fde0a12b5ba864d88752d3164",
+          "size": 6453,
+          "created_at": "2026-12-21T05:16:33.984408Z"
+        },
+        {
+          "task": "architecture",
+          "name": "design.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "0ff9681a01c4adf08b11dcfdf0df3aa59dc125ff722e0a8c60b19fff4edd8f48",
+          "size": 8200,
+          "created_at": "2026-12-21T05:17:15.72087Z"
+        },
+        {
+          "task": "planning",
+          "name": "task-plan.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "c2aa5d5e25d49fca7adf866e24fbb4d40cc36488a80afd748132fa3ef1fa7391",
+          "size": 1243,
+          "created_at": "2026-12-21T05:19:12.749399Z"
+        },
+        {
+          "task": "implement-shortener",
+          "name": "implementation-notes.md",
+          "revision": 1,
+          "attempt": 2,
+          "digest": "393a0a4ece9792fca40febd97bbad47037412ad1995673d13e8d890ac3461e0c",
+          "size": 936,
+          "created_at": "2026-12-21T05:22:44.374509Z"
+        },
+        {
+          "task": "test-shortener",
+          "name": "test-summary.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "fe4b3636527d54cb67ad348dde8f1e91181e2e9eb0cdbb22ffbf58ee3d2ff5b3",
+          "size": 1516,
+          "created_at": "2026-12-21T05:25:31.66739Z"
+        },
+        {
+          "task": "document-shortener",
+          "name": "documentation-notes.md",
+          "revision": 1,
+          "attempt": 3,
+          "digest": "94828ba2d0eb16930816a56e3f023cec530d8f6fa164ed09770e5f7d25c9df92",
+          "size": 1286,
+          "created_at": "2026-12-21T05:26:09.512628Z"
+        },
+        {
+          "task": "planning",
+          "name": "task-plan.md",
+          "revision": 2,
+          "attempt": 1,
+          "digest": "d4390a265a2605ea8e8168da36afce93005004d22b3bf722374e769701fc95c8",
+          "size": 1028,
+          "created_at": "2026-12-21T05:27:26.555435Z"
+        },
+        {
+          "task": "planning",
+          "name": "replan-notes.md",
+          "revision": 2,
+          "attempt": 2,
+          "digest": "986bdc2a188561ddb6f3d40b90dfcfeb5bb289196787789911d87f568b2b089b",
+          "size": 1193,
+          "created_at": "2026-12-21T05:31:35.22312Z"
+        },
+        {
+          "task": "implement-shortener",
+          "name": "implementation-check.md",
+          "revision": 2,
+          "attempt": 1,
+          "digest": "e2818ce828c08eeb9b8d4dad00757503a08c4e1452e06a0606f7305d5ff72fa8",
+          "size": 1108,
+          "created_at": "2026-12-21T05:32:40.835624Z"
+        },
+        {
+          "task": "test-shortener",
+          "name": "test-coverage-check.md",
+          "revision": 2,
+          "attempt": 1,
+          "digest": "49631d46ccfc8106c1155f09e685f76b8f1e84c70d8856987d70c3b1f50d2a8a",
+          "size": 1996,
+          "created_at": "2026-12-21T05:33:59.506593Z"
+        },
+        {
+          "task": "document-shortener",
+          "name": "documentation-check.md",
+          "revision": 2,
+          "attempt": 1,
+          "digest": "10bb3e7627b71252df7b21c0336dd6c4127a5a0b394fee42639965a8441f7e8f",
+          "size": 1178,
+          "created_at": "2026-12-21T05:34:26.839667Z"
+        },
+        {
+          "task": "review-correctness",
+          "name": "review-correctness.md",
+          "revision": 2,
+          "attempt": 1,
+          "digest": "b86b8d9e612518f6f8f3424ff482c2c95a5d8d4cd36752d356089cc424c5a6cd",
+          "size": 2787,
+          "created_at": "2026-12-21T05:35:06.69876Z"
+        },
+        {
+          "task": "review-security",
+          "name": "security-review.md",
+          "revision": 2,
+          "attempt": 1,
+          "digest": "c5ffaa86f329e75f3d75d066364a8abf59e8546c0e0055d656388fabd5dcbdab",
+          "size": 3214,
+          "created_at": "2026-12-21T05:35:06.735285Z"
+        },
+        {
+          "task": "release-shortener",
+          "name": "release-readiness.md",
+          "revision": 2,
+          "attempt": 1,
+          "digest": "365e8920187b1f7d0477e7c96b2a24b71ea17c06a34425193f513319519d803d",
+          "size": 4507,
+          "created_at": "2026-12-21T05:35:45.642007Z"
+        }
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "time": "2026-12-21T05:13:36.358361Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "provider": "claude",
+            "brownfield": true,
+            "fallback_enabled": true
+          }
+        },
+        {
+          "seq": 2,
+          "time": "2026-12-21T05:15:35.405092Z",
+          "actor": "engine",
+          "type": "verification",
+          "outcome": "passed",
+          "detail": {
+            "stage": "baseline-sandbox",
+            "command": "./gradlew --offline --no-daemon --version && make verify-module MODULE=shortener",
+            "duration_ms": 9794,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 3,
+          "time": "2026-12-21T05:15:35.415857Z",
+          "actor": "engine",
+          "task": "requirements",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "requirements"
+          }
+        },
+        {
+          "seq": 4,
+          "time": "2026-12-21T05:15:35.423771Z",
+          "actor": "engine",
+          "task": "impact",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "architecture"
+          }
+        },
+        {
+          "seq": 5,
+          "time": "2026-12-21T05:16:33.962091Z",
+          "actor": "engine",
+          "task": "requirements",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "duration_ms": 45134,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 5
+          }
+        },
+        {
+          "seq": 6,
+          "time": "2026-12-21T05:16:33.999089Z",
+          "actor": "engine",
+          "task": "impact",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "duration_ms": 58440,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 7
+          }
+        },
+        {
+          "seq": 7,
+          "time": "2026-12-21T05:16:34.008204Z",
+          "actor": "engine",
+          "task": "architecture",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "architecture"
+          }
+        },
+        {
+          "seq": 8,
+          "time": "2026-12-21T05:17:15.733922Z",
+          "actor": "human",
+          "task": "architecture",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "requested",
+          "detail": {
+            "kind": "design",
+            "revision": 1,
+            "subject_hash": "11b632384379bded0b96a87d847dc7132f8ef0208796328543f3761871d8ed07"
+          }
+        },
+        {
+          "seq": 9,
+          "time": "2026-12-21T05:18:17.538121Z",
+          "actor": "human",
+          "task": "architecture",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "approved",
+          "detail": {
+            "kind": "design",
+            "revision": 1,
+            "subject_hash": "11b632384379bded0b96a87d847dc7132f8ef0208796328543f3761871d8ed07",
+            "channel": "operator_command"
+          }
+        },
+        {
+          "seq": 10,
+          "time": "2026-12-21T05:18:45.144755Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "awaiting_human"
+          }
+        },
+        {
+          "seq": 11,
+          "time": "2026-12-21T05:18:45.165633Z",
+          "actor": "engine",
+          "task": "architecture",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "model": "claude-sonnet-5-5",
+            "provider": "claude"
+          }
+        },
+        {
+          "seq": 12,
+          "time": "2026-12-21T05:18:45.174508Z",
+          "actor": "engine",
+          "task": "planning",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "planning"
+          }
+        },
+        {
+          "seq": 13,
+          "time": "2026-12-21T05:19:12.767914Z",
+          "actor": "human",
+          "task": "planning",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "requested",
+          "detail": {
+            "kind": "plan",
+            "revision": 1,
+            "subject_hash": "874922c9f9ea95a75e063cf8ed6475ab44df86ddd4fad3a2a396d8dbaa331a46"
+          }
+        },
+        {
+          "seq": 14,
+          "time": "2026-12-21T05:22:12.175762Z",
+          "actor": "human",
+          "task": "planning",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "approved",
+          "detail": {
+            "kind": "plan",
+            "revision": 1,
+            "subject_hash": "874922c9f9ea95a75e063cf8ed6475ab44df86ddd4fad3a2a396d8dbaa331a46",
+            "channel": "operator_command"
+          }
+        },
+        {
+          "seq": 15,
+          "time": "2026-12-21T05:22:14.35042Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "awaiting_human"
+          }
+        },
+        {
+          "seq": 16,
+          "time": "2026-12-21T05:22:14.371068Z",
+          "actor": "engine",
+          "task": "planning",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "plan_revision": 1
+          }
+        },
+        {
+          "seq": 17,
+          "time": "2026-12-21T05:22:14.380043Z",
+          "actor": "engine",
+          "task": "implement-shortener",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "CONTROLLED_FAULT",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "implementation",
+            "injected_fault": "verify_fail"
+          }
+        },
+        {
+          "seq": 18,
+          "time": "2026-12-21T05:22:14.421914Z",
+          "actor": "engine",
+          "task": "implement-shortener",
+          "attempt": 1,
+          "type": "verification",
+          "outcome": "failed",
+          "origin": "CONTROLLED_FAULT",
+          "detail": {
+            "stage": "injected",
+            "injected_fault": "verify_fail"
+          }
+        },
+        {
+          "seq": 19,
+          "time": "2026-12-21T05:22:14.466626Z",
+          "actor": "engine",
+          "task": "implement-shortener",
+          "attempt": 1,
+          "type": "rollback",
+          "outcome": "rolled_back",
+          "origin": "CONTROLLED_FAULT",
+          "detail": {
+            "reason": "verify_fail"
+          }
+        },
+        {
+          "seq": 20,
+          "time": "2026-12-21T05:22:14.471438Z",
+          "actor": "engine",
+          "task": "implement-shortener",
+          "attempt": 1,
+          "type": "retry",
+          "outcome": "scheduled",
+          "origin": "CONTROLLED_FAULT",
+          "detail": {
+            "reason": "verify_fail",
+            "attempt_next": 2
+          }
+        },
+        {
+          "seq": 21,
+          "time": "2026-12-21T05:22:14.475799Z",
+          "actor": "engine",
+          "task": "implement-shortener",
+          "attempt": 1,
+          "type": "recovery_started",
+          "outcome": "started",
+          "detail": {
+            "method": "retry",
+            "reason": "verify_fail",
+            "recovery_id": "implement-shortener-r1-a2-1"
+          }
+        },
+        {
+          "seq": 22,
+          "time": "2026-12-21T05:22:14.489039Z",
+          "actor": "engine",
+          "task": "implement-shortener",
+          "attempt": 2,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "implementation"
+          }
+        },
+        {
+          "seq": 23,
+          "time": "2026-12-21T05:22:44.31902Z",
+          "actor": "engine",
+          "task": "implement-shortener",
+          "attempt": 2,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "verify-module",
+            "command": "make verify-module MODULE=shortener",
+            "duration_ms": 9771,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 24,
+          "time": "2026-12-21T05:22:44.38932Z",
+          "actor": "human",
+          "task": "implement-shortener",
+          "attempt": 2,
+          "type": "approval",
+          "outcome": "requested",
+          "detail": {
+            "kind": "task",
+            "revision": 1,
+            "subject_hash": "338b1d0d8f62a2e94008c7c610504d638b723ad0b6634c226fe19673ae6aa7e4"
+          }
+        },
+        {
+          "seq": 25,
+          "time": "2026-12-21T05:23:42.537722Z",
+          "actor": "human",
+          "task": "implement-shortener",
+          "attempt": 2,
+          "type": "approval",
+          "outcome": "approved",
+          "detail": {
+            "kind": "task",
+            "revision": 1,
+            "subject_hash": "338b1d0d8f62a2e94008c7c610504d638b723ad0b6634c226fe19673ae6aa7e4",
+            "channel": "operator_command"
+          }
+        },
+        {
+          "seq": 26,
+          "time": "2026-12-21T05:23:43.540331Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "awaiting_human"
+          }
+        },
+        {
+          "seq": 27,
+          "time": "2026-12-21T05:23:43.689486Z",
+          "actor": "engine",
+          "task": "implement-shortener",
+          "attempt": 2,
+          "type": "recovery_completed",
+          "outcome": "completed",
+          "detail": {
+            "recovery_id": "implement-shortener-r1-a2-1"
+          }
+        },
+        {
+          "seq": 28,
+          "time": "2026-12-21T05:23:43.699269Z",
+          "actor": "engine",
+          "task": "implement-shortener",
+          "attempt": 2,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 4
+          }
+        },
+        {
+          "seq": 29,
+          "time": "2026-12-21T05:23:43.707227Z",
+          "actor": "engine",
+          "task": "test-shortener",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "testing"
+          }
+        },
+        {
+          "seq": 30,
+          "time": "2026-12-21T05:25:31.58796Z",
+          "actor": "engine",
+          "task": "test-shortener",
+          "attempt": 1,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "verify-module",
+            "command": "make verify-module MODULE=shortener",
+            "duration_ms": 11411,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 31,
+          "time": "2026-12-21T05:25:31.73273Z",
+          "actor": "engine",
+          "task": "test-shortener",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "duration_ms": 93544,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 4
+          }
+        },
+        {
+          "seq": 32,
+          "time": "2026-12-21T05:25:31.745335Z",
+          "actor": "engine",
+          "task": "document-shortener",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "CONTROLLED_FAULT",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "documentation",
+            "injected_fault": "timeout"
+          }
+        },
+        {
+          "seq": 33,
+          "time": "2026-12-21T05:25:31.763334Z",
+          "actor": "engine",
+          "task": "document-shortener",
+          "attempt": 1,
+          "type": "retry",
+          "outcome": "scheduled",
+          "origin": "CONTROLLED_FAULT",
+          "detail": {
+            "reason": "timeout",
+            "attempt_next": 2
+          }
+        },
+        {
+          "seq": 34,
+          "time": "2026-12-21T05:25:31.767392Z",
+          "actor": "engine",
+          "task": "document-shortener",
+          "attempt": 1,
+          "type": "recovery_started",
+          "outcome": "started",
+          "detail": {
+            "method": "retry",
+            "reason": "timeout",
+            "recovery_id": "document-shortener-r1-a2-1"
+          }
+        },
+        {
+          "seq": 35,
+          "time": "2026-12-21T05:25:31.779839Z",
+          "actor": "engine",
+          "task": "document-shortener",
+          "attempt": 2,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "CONTROLLED_FAULT",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "documentation",
+            "injected_fault": "timeout"
+          }
+        },
+        {
+          "seq": 36,
+          "time": "2026-12-21T05:25:31.798987Z",
+          "actor": "engine",
+          "task": "document-shortener",
+          "attempt": 2,
+          "type": "fallback",
+          "outcome": "scheduled",
+          "origin": "CONTROLLED_FAULT",
+          "detail": {
+            "from": "primary",
+            "to": "fallback",
+            "model": "deepseek-v4.1-flash:1214-cloud",
+            "reason": "timeout",
+            "attempt_next": 3
+          }
+        },
+        {
+          "seq": 37,
+          "time": "2026-12-21T05:25:31.803411Z",
+          "actor": "engine",
+          "task": "document-shortener",
+          "attempt": 2,
+          "type": "recovery_started",
+          "outcome": "started",
+          "detail": {
+            "method": "fallback",
+            "reason": "timeout",
+            "recovery_id": "document-shortener-r1-a3-2"
+          }
+        },
+        {
+          "seq": 38,
+          "time": "2026-12-21T05:25:31.816571Z",
+          "actor": "engine",
+          "task": "document-shortener",
+          "attempt": 3,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "fallback",
+            "provider": "claude",
+            "skill": "documentation"
+          }
+        },
+        {
+          "seq": 39,
+          "time": "2026-12-21T05:26:09.445466Z",
+          "actor": "engine",
+          "task": "document-shortener",
+          "attempt": 3,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "verify-module",
+            "command": "make verify-module MODULE=shortener",
+            "duration_ms": 11456,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 40,
+          "time": "2026-12-21T05:26:09.564111Z",
+          "actor": "engine",
+          "task": "document-shortener",
+          "attempt": 3,
+          "type": "recovery_completed",
+          "outcome": "completed",
+          "detail": {
+            "recovery_id": "document-shortener-r1-a3-2"
+          }
+        },
+        {
+          "seq": 41,
+          "time": "2026-12-21T05:26:09.573328Z",
+          "actor": "engine",
+          "task": "document-shortener",
+          "attempt": 3,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "duration_ms": 23501,
+            "model": "deepseek-v4.1-flash:1214-cloud",
+            "provider": "claude",
+            "findings": 2
+          }
+        },
+        {
+          "seq": 42,
+          "time": "2026-12-21T05:26:09.581157Z",
+          "actor": "engine",
+          "task": "review-correctness",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "CONTROLLED_FAULT",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "review",
+            "injected_fault": "changes_required"
+          }
+        },
+        {
+          "seq": 43,
+          "time": "2026-12-21T05:26:09.589212Z",
+          "actor": "engine",
+          "task": "review-security",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "review"
+          }
+        },
+        {
+          "seq": 44,
+          "time": "2026-12-21T05:26:47.91166Z",
+          "actor": "engine",
+          "task": "review-correctness",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "CHANGES_REQUIRED",
+          "origin": "CONTROLLED_FAULT",
+          "detail": {
+            "duration_ms": 0,
+            "model": "controlled_fault",
+            "provider": "controlled_fault"
+          }
+        },
+        {
+          "seq": 45,
+          "time": "2026-12-21T05:26:47.920229Z",
+          "actor": "engine",
+          "task": "review-correctness",
+          "attempt": 1,
+          "type": "replan",
+          "outcome": "scheduled",
+          "detail": {
+            "from_revision": 1,
+            "to_revision": 2,
+            "reason": "review_changes_required"
+          }
+        },
+        {
+          "seq": 46,
+          "time": "2026-12-21T05:26:47.930221Z",
+          "actor": "engine",
+          "task": "planning",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 2,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "planning"
+          }
+        },
+        {
+          "seq": 47,
+          "time": "2026-12-21T05:27:26.573607Z",
+          "actor": "human",
+          "task": "planning",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "requested",
+          "detail": {
+            "kind": "plan",
+            "revision": 2,
+            "subject_hash": "9d8d3a4bb5f695bb87d4b6245fc14902365fe8c07c34743f5aa4283e83a7fc4f"
+          }
+        },
+        {
+          "seq": 48,
+          "time": "2026-12-21T05:31:13.135977Z",
+          "actor": "human",
+          "task": "planning",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "rejected",
+          "detail": {
+            "kind": "plan",
+            "revision": 2,
+            "subject_hash": "9d8d3a4bb5f695bb87d4b6245fc14902365fe8c07c34743f5aa4283e83a7fc4f",
+            "channel": "operator_command",
+            "feedback": "Preserve the previously approved high-impact classification for the implementation task; replanning must not silently downgrade existing approval requirements. Reuse previously verified work wherever possible and make only changes justified by concrete findings. Regenerate the plan within the existing attempt budget and request approval. Do not modify the orchestrator, source baseline, or security policies during this workflow."
+          }
+        },
+        {
+          "seq": 49,
+          "time": "2026-12-21T05:31:14.28676Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "awaiting_human"
+          }
+        },
+        {
+          "seq": 50,
+          "time": "2026-12-21T05:31:14.314666Z",
+          "actor": "engine",
+          "task": "planning",
+          "attempt": 1,
+          "type": "retry",
+          "outcome": "scheduled",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "reason": "approval_rejected",
+            "attempt_next": 2
+          }
+        },
+        {
+          "seq": 51,
+          "time": "2026-12-21T05:31:14.319405Z",
+          "actor": "engine",
+          "task": "planning",
+          "attempt": 1,
+          "type": "recovery_started",
+          "outcome": "started",
+          "detail": {
+            "method": "retry",
+            "reason": "approval_rejected",
+            "recovery_id": "planning-r2-a2-1"
+          }
+        },
+        {
+          "seq": 52,
+          "time": "2026-12-21T05:31:14.332399Z",
+          "actor": "engine",
+          "task": "planning",
+          "attempt": 2,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 2,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "planning"
+          }
+        },
+        {
+          "seq": 53,
+          "time": "2026-12-21T05:31:35.240607Z",
+          "actor": "human",
+          "task": "planning",
+          "attempt": 2,
+          "type": "approval",
+          "outcome": "requested",
+          "detail": {
+            "kind": "plan",
+            "revision": 2,
+            "subject_hash": "f3642ea017d5c98073e355c5210028b4fb511fed6cbc56bdb5e8587aa96dae14"
+          }
+        },
+        {
+          "seq": 54,
+          "time": "2026-12-21T05:32:17.224457Z",
+          "actor": "human",
+          "task": "planning",
+          "attempt": 2,
+          "type": "approval",
+          "outcome": "approved",
+          "detail": {
+            "kind": "plan",
+            "revision": 2,
+            "subject_hash": "f3642ea017d5c98073e355c5210028b4fb511fed6cbc56bdb5e8587aa96dae14",
+            "channel": "operator_command"
+          }
+        },
+        {
+          "seq": 55,
+          "time": "2026-12-21T05:32:18.347387Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "awaiting_human"
+          }
+        },
+        {
+          "seq": 56,
+          "time": "2026-12-21T05:32:18.36207Z",
+          "actor": "engine",
+          "task": "planning",
+          "attempt": 2,
+          "type": "recovery_completed",
+          "outcome": "completed",
+          "detail": {
+            "recovery_id": "planning-r2-a2-1"
+          }
+        },
+        {
+          "seq": 57,
+          "time": "2026-12-21T05:32:18.371773Z",
+          "actor": "engine",
+          "task": "planning",
+          "attempt": 2,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "plan_revision": 2
+          }
+        },
+        {
+          "seq": 58,
+          "time": "2026-12-21T05:32:18.381836Z",
+          "actor": "engine",
+          "task": "implement-shortener",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 2,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "implementation"
+          }
+        },
+        {
+          "seq": 59,
+          "time": "2026-12-21T05:32:40.767492Z",
+          "actor": "engine",
+          "task": "implement-shortener",
+          "attempt": 1,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "verify-module",
+            "command": "make verify-module MODULE=shortener",
+            "duration_ms": 11236,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 60,
+          "time": "2026-12-21T05:32:40.849391Z",
+          "actor": "human",
+          "task": "implement-shortener",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "requested",
+          "detail": {
+            "kind": "task",
+            "revision": 2,
+            "subject_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "seq": 61,
+          "time": "2026-12-21T05:33:22.403862Z",
+          "actor": "human",
+          "task": "implement-shortener",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "approved",
+          "detail": {
+            "kind": "task",
+            "revision": 2,
+            "subject_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "channel": "operator_command"
+          }
+        },
+        {
+          "seq": 62,
+          "time": "2026-12-21T05:33:23.76916Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "awaiting_human"
+          }
+        },
+        {
+          "seq": 63,
+          "time": "2026-12-21T05:33:23.921887Z",
+          "actor": "engine",
+          "task": "implement-shortener",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 3
+          }
+        },
+        {
+          "seq": 64,
+          "time": "2026-12-21T05:33:23.929895Z",
+          "actor": "engine",
+          "task": "test-shortener",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 2,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "testing"
+          }
+        },
+        {
+          "seq": 65,
+          "time": "2026-12-21T05:33:59.452769Z",
+          "actor": "engine",
+          "task": "test-shortener",
+          "attempt": 1,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "verify-module",
+            "command": "make verify-module MODULE=shortener",
+            "duration_ms": 11273,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 66,
+          "time": "2026-12-21T05:33:59.561028Z",
+          "actor": "engine",
+          "task": "test-shortener",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "duration_ms": 21568,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 4
+          }
+        },
+        {
+          "seq": 67,
+          "time": "2026-12-21T05:33:59.570094Z",
+          "actor": "engine",
+          "task": "document-shortener",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 2,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "documentation"
+          }
+        },
+        {
+          "seq": 68,
+          "time": "2026-12-21T05:34:26.78472Z",
+          "actor": "engine",
+          "task": "document-shortener",
+          "attempt": 1,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "verify-module",
+            "command": "make verify-module MODULE=shortener",
+            "duration_ms": 11355,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 69,
+          "time": "2026-12-21T05:34:26.894502Z",
+          "actor": "engine",
+          "task": "document-shortener",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "duration_ms": 13227,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 2
+          }
+        },
+        {
+          "seq": 70,
+          "time": "2026-12-21T05:34:26.902437Z",
+          "actor": "engine",
+          "task": "review-correctness",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 2,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "review"
+          }
+        },
+        {
+          "seq": 71,
+          "time": "2026-12-21T05:34:26.910374Z",
+          "actor": "engine",
+          "task": "review-security",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 2,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "review"
+          }
+        },
+        {
+          "seq": 72,
+          "time": "2026-12-21T05:35:06.714387Z",
+          "actor": "engine",
+          "task": "review-correctness",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "APPROVED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "APPROVED",
+            "duration_ms": 39704,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 4
+          }
+        },
+        {
+          "seq": 73,
+          "time": "2026-12-21T05:35:06.748223Z",
+          "actor": "engine",
+          "task": "review-security",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "APPROVED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "APPROVED",
+            "duration_ms": 38136,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 7
+          }
+        },
+        {
+          "seq": 74,
+          "time": "2026-12-21T05:35:06.758277Z",
+          "actor": "engine",
+          "task": "release-shortener",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 2,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "release"
+          }
+        },
+        {
+          "seq": 75,
+          "time": "2026-12-21T05:35:45.607577Z",
+          "actor": "engine",
+          "task": "release-shortener",
+          "attempt": 1,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "make verify",
+            "duration_ms": 13859,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 76,
+          "time": "2026-12-21T05:35:45.679951Z",
+          "actor": "human",
+          "task": "release-shortener",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "requested",
+          "detail": {
+            "kind": "release",
+            "revision": 2,
+            "subject_hash": "6d9fa48d220091fe6e6f64837eb202bb8a8550b90ec53bfd201509b58169f68c"
+          }
+        },
+        {
+          "seq": 77,
+          "time": "2026-12-21T05:36:43.627184Z",
+          "actor": "human",
+          "task": "release-shortener",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "approved",
+          "detail": {
+            "kind": "release",
+            "revision": 2,
+            "subject_hash": "6d9fa48d220091fe6e6f64837eb202bb8a8550b90ec53bfd201509b58169f68c",
+            "channel": "operator_command"
+          }
+        },
+        {
+          "seq": 78,
+          "time": "2026-12-21T05:36:43.679866Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "awaiting_human"
+          }
+        },
+        {
+          "seq": 79,
+          "time": "2026-12-21T05:36:43.729947Z",
+          "actor": "engine",
+          "task": "release-shortener",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "READY",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "model": "claude-sonnet-5-5",
+            "provider": "claude"
+          }
+        },
+        {
+          "seq": 80,
+          "time": "2026-12-21T05:36:43.737866Z",
+          "actor": "engine",
+          "type": "workflow_completed",
+          "outcome": "completed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 2,
+            "release_subject_hash": "6d9fa48d220091fe6e6f64837eb202bb8a8550b90ec53bfd201509b58169f68c"
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "C — Ambiguous requirements",
+      "request_file": "scenarios/ambiguous.md",
+      "id": "20261221-064026-10d2f722",
+      "status": "completed",
+      "origin": "REAL_PROVIDER",
+      "provider": "claude",
+      "brownfield": true,
+      "fallback_enabled": true,
+      "created_at": "2026-12-21T06:40:26.233484Z",
+      "updated_at": "2026-12-21T14:21:56.022432Z",
+      "plan_revision": 1,
+      "plan_digest": "5e15284192095938c06d94d8e33600b36e94e542f61c7cfa77aeef47371bf6c8",
+      "source_fingerprint": "3e3e42a0746ef78416e424376ea3116cd496a38f5d6b946f1c1f33464d893b52",
+      "applied": {
+        "workflow_id": "20261221-064026-10d2f722",
+        "diff_hash": "31332a69484c9b54d259926efaefc5d1f8219b01db4dfe42b54a8c79e7728bf3",
+        "plan_revision": 1,
+        "source_fingerprint": "3e3e42a0746ef78416e424376ea3116cd496a38f5d6b946f1c1f33464d893b52",
+        "approval_at": "2026-12-21T14:21:55.916955Z",
+        "applied_at": "2026-12-21T14:22:01.781532Z"
+      },
+      "approvals": [
+        {
+          "kind": "design",
+          "task": "architecture",
+          "subject_hash": "e330229eb407cf2bc16fcec8613ec0c3d17ec72956bf52a773a45f404599d776",
+          "revision": 1,
+          "decision": "approved",
+          "actor": "human",
+          "at": "2026-12-21T13:56:23.40072Z"
+        },
+        {
+          "kind": "plan",
+          "task": "planning",
+          "subject_hash": "5e15284192095938c06d94d8e33600b36e94e542f61c7cfa77aeef47371bf6c8",
+          "revision": 1,
+          "decision": "approved",
+          "actor": "human",
+          "at": "2026-12-21T13:57:41.676262Z"
+        },
+        {
+          "kind": "task",
+          "task": "implement-expiration",
+          "subject_hash": "ac24edd44c4b2f49adb67bf31a96a13a065ca68c170c38d107458c40cb0a8b24",
+          "revision": 1,
+          "decision": "approved",
+          "actor": "human",
+          "at": "2026-12-21T14:01:56.486653Z"
+        },
+        {
+          "kind": "release",
+          "task": "release-readiness",
+          "subject_hash": "31332a69484c9b54d259926efaefc5d1f8219b01db4dfe42b54a8c79e7728bf3",
+          "revision": 1,
+          "decision": "approved",
+          "actor": "human",
+          "at": "2026-12-21T14:21:55.916955Z"
+        }
+      ],
+      "clarifications": [
+        {
+          "task": "requirements",
+          "revision": 1,
+          "round": 1,
+          "questions": [
+            "Configuration scope and defaults: should expiration be configured only globally via an application property (e.g. shortener.link-ttl), per link via an optional field on POST /api/links, or both? If globally configured, what value applies when the property is unset (a specific default duration such as 30 days, or never expire), what duration syntax/units and min/max bounds are required, how is expiration disabled, and should POST /api/links and /api/links/{code}/stats expose an expiresAt field?",
+            "Expiry semantics: should a link expire a fixed duration after creation (absolute expiresAt = createdAt + TTL, unaffected by access), or after inactivity refreshed by each successful redirect/click? Do HEAD requests or stats reads refresh/extend expiration, and can an expiration be changed after creation?",
+            "Expired-link HTTP behavior: what should GET /{code}, HEAD /{code}, and GET /api/links/{code}/stats return for an expired link — 404 Not Found (same as unknown), 410 Gone, or another status/body? Should stats remain readable for expired links while redirects fail? Should GET/HEAD on an expired link leave the click count and store unchanged?",
+            "Retention and code/alias reuse: on expiration, should the link record be retained in the store (preserving history/uniqueness) or purged? Does an expired code or alias remain reserved so creating the same alias returns 409, or does expiry free the name for reuse? Must an expired link stay expired across application restart?",
+            "Legacy persisted data: existing store entries have no expiration field. After upgrade, should those records never expire (preserving current behavior regardless of the configured TTL), or should they inherit the configured TTL measured from their original createdAt? What compatibility expectation applies to missing or null expiration values in the JSON store?"
+          ],
+          "answers": [
+            "No per-link TTL field or override; keep existing request/response fields unchanged. Include nullable expiresAt in the 201 creation response and GET /api/links/{code}/stats as ISO-8601 UTC timestamps, null for legacy non-expiring links. Service-wide property shortener.link-ttl, default 30 days, range 1m..365d inclusive, invalid config fails startup, no per-link override or unlimited mode.",
+            "Fixed lifetime from creation (expiresAt=createdAt+TTL), persisted at creation, not sliding; HEAD, clicks, and stats never extend expiry; expiration cannot change after creation; later config changes never alter existing timestamps. Implementation write scope must include affected production Java files and existing tests that must change, so every mutating task satisfies its own verification gate; update existing constructors/fixtures/regressions in implementation, keeping testing focused on additional coverage.",
+            "GET and HEAD return 410 Gone with no Location, no redirect, no click/lastAccessedAt change, and no store write. Stats returns 200 with historical counts and expiresAt; expired access never increments clicks. Retain expired records and analytics; permanently reserve codes and aliases; no cleanup, deletion, reuse, or scheduled jobs; stored expiresAt persists across restart.",
+            "GET and HEAD return 410 Gone with no Location, no redirect, no click/lastAccessedAt change, and no store write. Stats returns 200 with historical counts and expiresAt; expired access never increments clicks. Retain expired records and analytics; permanently reserve codes and aliases; no cleanup, deletion, reuse, or scheduled jobs; stored expiresAt persists across restart.",
+            "Legacy entries without expiresAt (missing or null) never expire, load without rewrite or corruption, and their aliases remain reserved. New links (generated or alias) get fixed expiresAt=createdAt+TTL persisted at creation, default 30 days; later config changes never alter existing expiries; no unlimited mode. Deterministic JUnit 5 tests with injected clock cover boundaries, invalid config, legacy links, restart persistence, config changes, and historical analytics without weakening assertions."
+          ],
+          "actor": "human",
+          "at": "2026-12-21T07:14:17.185702Z"
+        }
+      ],
+      "tasks": [
+        {
+          "key": "requirements",
+          "title": "Requirements interpretation",
+          "skill": "requirements",
+          "objective": "Interpret the original request, normalize it into requirements, assumptions, and observable acceptance criteria, and raise blocking open_questions for genuine ambiguities that cannot be resolved from the request, repository, or project documents.",
+          "depends_on": [],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 3,
+          "result_status": "COMPLETED",
+          "model": "deepseek-v4.1-flash:1214-cloud",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "2306c707e2dffe7cd646f882ca5d7a6a5e6f5c1511f876f483fe812d1c085240"
+        },
+        {
+          "key": "impact",
+          "title": "Brownfield impact analysis",
+          "skill": "architecture",
+          "objective": "Analyze the existing repository for the requested change: identify impacted modules, files, APIs, data flows, tests, and risks before design. Do not edit files.",
+          "depends_on": [],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 3,
+          "result_status": "COMPLETED",
+          "model": "deepseek-v4.1-flash:1214-cloud",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "596de4dd3b0ceba60cd07d70772af6e1a5eb0201e92818e3b02d57f1cbf32adb"
+        },
+        {
+          "key": "architecture",
+          "title": "Architecture and design",
+          "skill": "architecture",
+          "objective": "Design the simplest maintainable solution that covers the acceptance criteria, with components, interfaces, data/persistence, failure behavior, risks, and impacted files. Use the requirements artifact and any impact analysis artifact.",
+          "depends_on": [
+            "requirements",
+            "impact"
+          ],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 3,
+          "result_status": "COMPLETED",
+          "model": "deepseek-v4.1-flash:1214-cloud",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "e330229eb407cf2bc16fcec8613ec0c3d17ec72956bf52a773a45f404599d776"
+        },
+        {
+          "key": "planning",
+          "title": "Task decomposition",
+          "skill": "planning",
+          "objective": "Decompose the requirements and design into a validated dependency graph of implementation, testing, documentation, review, and release tasks with canonical skills, stable keys, write scopes, retry budgets, and high-impact flags.",
+          "depends_on": [
+            "architecture"
+          ],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "5cf42066679185bc0166596f51a8b0acc80a3968ee9ff0da89ed8fbf9dc82fcf"
+        },
+        {
+          "key": "implement-expiration",
+          "title": "Implement configurable link expiration",
+          "skill": "implementation",
+          "objective": "Implement the approved design (architecture/design.md) in the shortener module. Add service-wide shortener.link-ttl (Duration, default 30d, 1m..365d inclusive), validated before the store is loaded or any directory is touched, so invalid values fail startup. Add nullable Link.expiresAt = createdAt + TTL, taken from a single clock read and persisted at creation. A link is expired when now >= expiresAt. GET and HEAD on an expired link return 410 with no Location, click or store write; unknown codes stay 404. Stats return 200 with history and expiresAt. The 201 response gains expiresAt. Legacy entries with missing or null expiresAt load without a rewrite and never expire, using the design's separate load shape so existing strict corruption checks are not weakened. Expired codes and aliases stay reserved. No new dependencies, scheduler or cleanup. Update existing constructors, fixtures and assertions in existing tests to match, without weakening them, so the module verification gate passes.",
+          "depends_on": [
+            "architecture"
+          ],
+          "mutating": true,
+          "write_scope": [
+            "shortener/src/main/java/com/example/assessment/shortener/link/",
+            "shortener/src/test/java/com/example/assessment/shortener/"
+          ],
+          "max_attempts": 2,
+          "high_impact": true,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "94f3d8c3c90c1e34566b7d41d41e36e55c09d7eeb4af51313e81b98731b51852"
+        },
+        {
+          "key": "test-expiration",
+          "title": "Add expiration behavior, boundary, persistence and regression tests",
+          "skill": "testing",
+          "objective": "Add deterministic JUnit 5 tests with an injected controllable Clock and temporary directories, covering the requirements acceptance criteria. Cover: unset default of 30 days; accepted bounds 1m, 60s and 365d; invalid values (59s, 0, negative, 366d, blank, unparseable) failing startup with the store byte-identical; just before, exactly at and after expiresAt for GET, HEAD and stats; no sliding expiry; 410 without Location, click or write, including when the writer fails; 404 for unknown codes; legacy missing and null expiresAt (no load rewrite, never expires, alias reserved); malformed expiresAt and existing corruption cases; restart with a changed TTL; alias and generated-code reservation after expiry; concurrent clicks; live-link regressions. Do not weaken existing assertions or change production code. Report any production defect as a failure.",
+          "depends_on": [
+            "implement-expiration"
+          ],
+          "mutating": true,
+          "write_scope": [
+            "shortener/src/test/java/com/example/assessment/shortener/"
+          ],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "1cfb6d472eac2c1ff092e64bda942201c035fe5bc5e8a30b3be6f32c3283ada7"
+        },
+        {
+          "key": "document-expiration",
+          "title": "Document expiration API and configuration",
+          "skill": "documentation",
+          "objective": "Update shortener/openapi.yaml with nullable date-time expiresAt on CreatedLink and LinkStats (null means legacy, non-expiring), 410 on GET and HEAD with no Location, 404 only for unknown codes, stats readable after expiry, 409 covering expired codes and aliases, and an unchanged request schema. Update shortener/README.md and the shortener configuration section of README.md with shortener.link-ttl: default 30d, accepted syntax, 1m..365d inclusive, startup failure, fixed non-sliding lifetime, legacy data, permanent retention, and no per-link override, unlimited mode or cleanup. Correct the known limitation saying links cannot be expired. Document only behavior verified in the implemented code.",
+          "depends_on": [
+            "test-expiration"
+          ],
+          "mutating": true,
+          "write_scope": [
+            "shortener/openapi.yaml",
+            "shortener/README.md",
+            "README.md"
+          ],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "COMPLETED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "218bb405f04b14befc5b4ae0b1c52f0898266870b097de9f952fcc50473a1e23"
+        },
+        {
+          "key": "review-correctness",
+          "title": "Independent review: behavior and API contract",
+          "skill": "review",
+          "objective": "In a fresh context and without editing, review the diff against the requirements, clarifications and design: TTL binding and validation, the now >= expiresAt boundary, a single clock read per decision, GET, HEAD and stats status codes and headers, unchanged live-link behavior and request fields, consistency of openapi.yaml and README files with the code, and whether tests would fail if the behavior broke. Also check that no protected file, build file or orchestrator code changed and no dependency was added. Report findings with severity and file:line.",
+          "depends_on": [
+            "document-expiration"
+          ],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "APPROVED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "178c69bf0c0de67c403a3405501924a87bbb579303dde39203116a79bf869376"
+        },
+        {
+          "key": "review-data-safety",
+          "title": "Independent review: persistence, compatibility and concurrency",
+          "skill": "review",
+          "objective": "In a fresh context and without editing, review data safety: legacy store files load unchanged and never expire; the separate load shape keeps every prior corruption rejection (missing lastAccessedAt or clicks, unknown or duplicate fields, trailing tokens, null entries, malformed expiresAt); invalid TTL or corrupt data never rewrites the store; atomic temp-file-and-move and commit-before-visible semantics hold; expired access never writes; concurrent clicks lose nothing; no expired record is removed or its code reused. Report findings with severity and file:line.",
+          "depends_on": [
+            "document-expiration"
+          ],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "APPROVED",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "46763d6b1f4851a7eee09b014e95cc011b483bbb7b34f3f2ff4f7b4d1223308a"
+        },
+        {
+          "key": "release-readiness",
+          "title": "Release readiness assessment",
+          "skill": "release",
+          "objective": "Without editing, committing or deploying, assess readiness from the orchestrator's verification results, both review reports and the final diff. Confirm that the acceptance criteria are covered by tests and documentation, that edits stayed within write scopes, and that protected files are unchanged. State unresolved review findings, unrun gates and residual risks, such as retained expired records growing the single store file, and do not report readiness if a blocking finding or failed gate remains.",
+          "depends_on": [
+            "implement-expiration",
+            "test-expiration",
+            "document-expiration",
+            "review-correctness",
+            "review-data-safety"
+          ],
+          "mutating": false,
+          "write_scope": [],
+          "max_attempts": 2,
+          "high_impact": false,
+          "revision": 1,
+          "status": "done",
+          "attempts": 1,
+          "result_status": "READY",
+          "model": "claude-sonnet-5-5",
+          "origin": "REAL_PROVIDER",
+          "last_artifact_hash": "42edbc3f3ce92ccffeedc13657cd359bc85bde304c8ae201faf29a6bd1c966d1"
+        }
+      ],
+      "artifacts": [
+        {
+          "task": "impact",
+          "name": "impact-analysis.md",
+          "revision": 1,
+          "attempt": 3,
+          "digest": "6a498bd3d4f31558ebdbb1b82a5b04c60d1550fc1fc88904241052c389172b3a",
+          "size": 18561,
+          "created_at": "2026-12-21T06:43:41.097285Z"
+        },
+        {
+          "task": "requirements",
+          "name": "requirements.md",
+          "revision": 1,
+          "attempt": 3,
+          "digest": "5b541d9f7f316e779c3a124e492d54caac650de46c1bfc59600c0aebd7dc1cbe",
+          "size": 16761,
+          "created_at": "2026-12-21T07:15:16.263416Z"
+        },
+        {
+          "task": "architecture",
+          "name": "design.md",
+          "revision": 1,
+          "attempt": 3,
+          "digest": "a96c88b90b4b526c0277ab4edcb3b53b19292552f18912e4baf1c53304ebe21c",
+          "size": 22346,
+          "created_at": "2026-12-21T07:17:42.319077Z"
+        },
+        {
+          "task": "planning",
+          "name": "task-plan.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "608e7af050517169bfc81e49ef1a49526c30b1f12f37c0acfb0c6186a96bcd7c",
+          "size": 1411,
+          "created_at": "2026-12-21T13:56:49.847175Z"
+        },
+        {
+          "task": "implement-expiration",
+          "name": "implementation-notes.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "086646d1ded389e348e6f646865402b4ce2fe068f19f17d548115b203eeb7c0f",
+          "size": 859,
+          "created_at": "2026-12-21T13:59:27.875399Z"
+        },
+        {
+          "task": "test-expiration",
+          "name": "test-notes.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "baffe2807a2228a5af7d42d3f4d4b958a220e47a603322eb009cdadd9411a552",
+          "size": 1474,
+          "created_at": "2026-12-21T14:04:02.902514Z"
+        },
+        {
+          "task": "document-expiration",
+          "name": "documentation-notes.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "44bcb2db28565c9975145fcfb7f12c7a98c7fa730e8bef27cf8f1184e75f092c",
+          "size": 663,
+          "created_at": "2026-12-21T14:05:02.244158Z"
+        },
+        {
+          "task": "review-correctness",
+          "name": "review-correctness.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "19bcbf7f5f20fe960d547dc3d4ac95f9983fef099e0e5b98b1172ed999479f43",
+          "size": 2074,
+          "created_at": "2026-12-21T14:06:03.920899Z"
+        },
+        {
+          "task": "review-data-safety",
+          "name": "data-safety-review.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "895bc57327b293760906d3553c74599613f58057c7875e7f8159113ddbb98b93",
+          "size": 2182,
+          "created_at": "2026-12-21T14:06:03.95895Z"
+        },
+        {
+          "task": "release-readiness",
+          "name": "release-readiness.md",
+          "revision": 1,
+          "attempt": 1,
+          "digest": "ca5ae5e2804b4c08f9b5db24ca86b939173e92287b241f5f7554c76b1ccca006",
+          "size": 4321,
+          "created_at": "2026-12-21T14:06:56.307373Z"
+        }
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "time": "2026-12-21T06:40:26.438322Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "provider": "claude",
+            "brownfield": true,
+            "fallback_enabled": true
+          }
+        },
+        {
+          "seq": 2,
+          "time": "2026-12-21T06:42:36.040004Z",
+          "actor": "engine",
+          "type": "verification",
+          "outcome": "passed",
+          "detail": {
+            "stage": "baseline-sandbox",
+            "command": "./gradlew --offline --no-daemon --version && make verify-module MODULE=shortener",
+            "duration_ms": 11551,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 3,
+          "time": "2026-12-21T06:42:36.04891Z",
+          "actor": "engine",
+          "task": "requirements",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "requirements"
+          }
+        },
+        {
+          "seq": 4,
+          "time": "2026-12-21T06:42:36.058059Z",
+          "actor": "engine",
+          "task": "impact",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "architecture"
+          }
+        },
+        {
+          "seq": 5,
+          "time": "2026-12-21T06:42:37.166754Z",
+          "actor": "engine",
+          "task": "requirements",
+          "attempt": 1,
+          "type": "retry",
+          "outcome": "scheduled",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "reason": "unavailable",
+            "attempt_next": 2
+          }
+        },
+        {
+          "seq": 6,
+          "time": "2026-12-21T06:42:37.174838Z",
+          "actor": "engine",
+          "task": "requirements",
+          "attempt": 1,
+          "type": "recovery_started",
+          "outcome": "started",
+          "detail": {
+            "method": "retry",
+            "reason": "unavailable",
+            "recovery_id": "requirements-r1-a2-1"
+          }
+        },
+        {
+          "seq": 7,
+          "time": "2026-12-21T06:42:37.205458Z",
+          "actor": "engine",
+          "task": "impact",
+          "attempt": 1,
+          "type": "retry",
+          "outcome": "scheduled",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "reason": "unavailable",
+            "attempt_next": 2
+          }
+        },
+        {
+          "seq": 8,
+          "time": "2026-12-21T06:42:37.210608Z",
+          "actor": "engine",
+          "task": "impact",
+          "attempt": 1,
+          "type": "recovery_started",
+          "outcome": "started",
+          "detail": {
+            "method": "retry",
+            "reason": "unavailable",
+            "recovery_id": "impact-r1-a2-2"
+          }
+        },
+        {
+          "seq": 9,
+          "time": "2026-12-21T06:42:37.224955Z",
+          "actor": "engine",
+          "task": "requirements",
+          "attempt": 2,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "requirements"
+          }
+        },
+        {
+          "seq": 10,
+          "time": "2026-12-21T06:42:37.235032Z",
+          "actor": "engine",
+          "task": "impact",
+          "attempt": 2,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "architecture"
+          }
+        },
+        {
+          "seq": 11,
+          "time": "2026-12-21T06:42:38.091081Z",
+          "actor": "engine",
+          "task": "requirements",
+          "attempt": 2,
+          "type": "fallback",
+          "outcome": "scheduled",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "from": "primary",
+            "to": "fallback",
+            "model": "deepseek-v4.1-flash:1214-cloud",
+            "reason": "unavailable",
+            "attempt_next": 3
+          }
+        },
+        {
+          "seq": 12,
+          "time": "2026-12-21T06:42:38.097725Z",
+          "actor": "engine",
+          "task": "requirements",
+          "attempt": 2,
+          "type": "recovery_started",
+          "outcome": "started",
+          "detail": {
+            "method": "fallback",
+            "reason": "unavailable",
+            "recovery_id": "requirements-r1-a3-3"
+          }
+        },
+        {
+          "seq": 13,
+          "time": "2026-12-21T06:42:38.129181Z",
+          "actor": "engine",
+          "task": "impact",
+          "attempt": 2,
+          "type": "fallback",
+          "outcome": "scheduled",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "from": "primary",
+            "to": "fallback",
+            "model": "deepseek-v4.1-flash:1214-cloud",
+            "reason": "unavailable",
+            "attempt_next": 3
+          }
+        },
+        {
+          "seq": 14,
+          "time": "2026-12-21T06:42:38.134475Z",
+          "actor": "engine",
+          "task": "impact",
+          "attempt": 2,
+          "type": "recovery_started",
+          "outcome": "started",
+          "detail": {
+            "method": "fallback",
+            "reason": "unavailable",
+            "recovery_id": "impact-r1-a3-4"
+          }
+        },
+        {
+          "seq": 15,
+          "time": "2026-12-21T06:42:38.148783Z",
+          "actor": "engine",
+          "task": "requirements",
+          "attempt": 3,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "fallback",
+            "provider": "claude",
+            "skill": "requirements"
+          }
+        },
+        {
+          "seq": 16,
+          "time": "2026-12-21T06:42:38.158801Z",
+          "actor": "engine",
+          "task": "impact",
+          "attempt": 3,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "fallback",
+            "provider": "claude",
+            "skill": "architecture"
+          }
+        },
+        {
+          "seq": 17,
+          "time": "2026-12-21T06:43:41.06756Z",
+          "actor": "human",
+          "task": "requirements",
+          "attempt": 3,
+          "type": "clarification",
+          "outcome": "requested",
+          "detail": {
+            "round": 1
+          }
+        },
+        {
+          "seq": 18,
+          "time": "2026-12-21T06:43:41.108234Z",
+          "actor": "engine",
+          "task": "impact",
+          "attempt": 3,
+          "type": "recovery_completed",
+          "outcome": "completed",
+          "detail": {
+            "recovery_id": "impact-r1-a3-4"
+          }
+        },
+        {
+          "seq": 19,
+          "time": "2026-12-21T06:43:41.118268Z",
+          "actor": "engine",
+          "task": "impact",
+          "attempt": 3,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "duration_ms": 62809,
+            "model": "deepseek-v4.1-flash:1214-cloud",
+            "provider": "claude",
+            "findings": 9
+          }
+        },
+        {
+          "seq": 20,
+          "time": "2026-12-21T06:43:51.017772Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "awaiting_human"
+          }
+        },
+        {
+          "seq": 21,
+          "time": "2026-12-21T07:13:51.127847Z",
+          "actor": "engine",
+          "type": "workflow_stopped",
+          "outcome": "stopped",
+          "detail": {
+            "reason": "signal"
+          }
+        },
+        {
+          "seq": 22,
+          "time": "2026-12-21T07:14:17.159883Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "stopped"
+          }
+        },
+        {
+          "seq": 23,
+          "time": "2026-12-21T07:14:17.185704Z",
+          "actor": "human",
+          "task": "requirements",
+          "type": "clarification",
+          "outcome": "answered",
+          "detail": {
+            "round": 1
+          }
+        },
+        {
+          "seq": 24,
+          "time": "2026-12-21T07:14:17.197284Z",
+          "actor": "engine",
+          "task": "requirements",
+          "attempt": 3,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "fallback",
+            "provider": "claude",
+            "skill": "requirements"
+          }
+        },
+        {
+          "seq": 25,
+          "time": "2026-12-21T07:15:16.272007Z",
+          "actor": "engine",
+          "task": "requirements",
+          "attempt": 3,
+          "type": "recovery_completed",
+          "outcome": "completed",
+          "detail": {
+            "recovery_id": "requirements-r1-a3-3"
+          }
+        },
+        {
+          "seq": 26,
+          "time": "2026-12-21T07:15:16.280031Z",
+          "actor": "engine",
+          "task": "requirements",
+          "attempt": 3,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "duration_ms": 59002,
+            "model": "deepseek-v4.1-flash:1214-cloud",
+            "provider": "claude",
+            "findings": 7
+          }
+        },
+        {
+          "seq": 27,
+          "time": "2026-12-21T07:15:16.287912Z",
+          "actor": "engine",
+          "task": "architecture",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "architecture"
+          }
+        },
+        {
+          "seq": 28,
+          "time": "2026-12-21T07:15:17.218066Z",
+          "actor": "engine",
+          "task": "architecture",
+          "attempt": 1,
+          "type": "retry",
+          "outcome": "scheduled",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "reason": "unavailable",
+            "attempt_next": 2
+          }
+        },
+        {
+          "seq": 29,
+          "time": "2026-12-21T07:15:17.224764Z",
+          "actor": "engine",
+          "task": "architecture",
+          "attempt": 1,
+          "type": "recovery_started",
+          "outcome": "started",
+          "detail": {
+            "method": "retry",
+            "reason": "unavailable",
+            "recovery_id": "architecture-r1-a2-1"
+          }
+        },
+        {
+          "seq": 30,
+          "time": "2026-12-21T07:15:17.238973Z",
+          "actor": "engine",
+          "task": "architecture",
+          "attempt": 2,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "architecture"
+          }
+        },
+        {
+          "seq": 31,
+          "time": "2026-12-21T07:15:18.015969Z",
+          "actor": "engine",
+          "task": "architecture",
+          "attempt": 2,
+          "type": "fallback",
+          "outcome": "scheduled",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "from": "primary",
+            "to": "fallback",
+            "model": "deepseek-v4.1-flash:1214-cloud",
+            "reason": "unavailable",
+            "attempt_next": 3
+          }
+        },
+        {
+          "seq": 32,
+          "time": "2026-12-21T07:15:18.021257Z",
+          "actor": "engine",
+          "task": "architecture",
+          "attempt": 2,
+          "type": "recovery_started",
+          "outcome": "started",
+          "detail": {
+            "method": "fallback",
+            "reason": "unavailable",
+            "recovery_id": "architecture-r1-a3-2"
+          }
+        },
+        {
+          "seq": 33,
+          "time": "2026-12-21T07:15:18.035366Z",
+          "actor": "engine",
+          "task": "architecture",
+          "attempt": 3,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "fallback",
+            "provider": "claude",
+            "skill": "architecture"
+          }
+        },
+        {
+          "seq": 34,
+          "time": "2026-12-21T07:17:42.335344Z",
+          "actor": "human",
+          "task": "architecture",
+          "attempt": 3,
+          "type": "approval",
+          "outcome": "requested",
+          "detail": {
+            "kind": "design",
+            "revision": 1,
+            "subject_hash": "e330229eb407cf2bc16fcec8613ec0c3d17ec72956bf52a773a45f404599d776"
+          }
+        },
+        {
+          "seq": 35,
+          "time": "2026-12-21T07:17:42.858645Z",
+          "actor": "engine",
+          "type": "workflow_stopped",
+          "outcome": "stopped",
+          "detail": {
+            "reason": "signal"
+          }
+        },
+        {
+          "seq": 36,
+          "time": "2026-12-21T07:17:46.573582Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "stopped"
+          }
+        },
+        {
+          "seq": 37,
+          "time": "2026-12-21T13:56:23.400731Z",
+          "actor": "human",
+          "task": "architecture",
+          "attempt": 3,
+          "type": "approval",
+          "outcome": "approved",
+          "detail": {
+            "kind": "design",
+            "revision": 1,
+            "subject_hash": "e330229eb407cf2bc16fcec8613ec0c3d17ec72956bf52a773a45f404599d776",
+            "channel": "operator_command"
+          }
+        },
+        {
+          "seq": 38,
+          "time": "2026-12-21T13:56:23.453081Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "awaiting_human"
+          }
+        },
+        {
+          "seq": 39,
+          "time": "2026-12-21T13:56:23.467281Z",
+          "actor": "engine",
+          "task": "architecture",
+          "attempt": 3,
+          "type": "recovery_completed",
+          "outcome": "completed",
+          "detail": {
+            "recovery_id": "architecture-r1-a3-2"
+          }
+        },
+        {
+          "seq": 40,
+          "time": "2026-12-21T13:56:23.475369Z",
+          "actor": "engine",
+          "task": "architecture",
+          "attempt": 3,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "model": "deepseek-v4.1-flash:1214-cloud",
+            "provider": "claude"
+          }
+        },
+        {
+          "seq": 41,
+          "time": "2026-12-21T13:56:23.483442Z",
+          "actor": "engine",
+          "task": "planning",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "planning"
+          }
+        },
+        {
+          "seq": 42,
+          "time": "2026-12-21T13:56:49.862696Z",
+          "actor": "human",
+          "task": "planning",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "requested",
+          "detail": {
+            "kind": "plan",
+            "revision": 1,
+            "subject_hash": "5e15284192095938c06d94d8e33600b36e94e542f61c7cfa77aeef47371bf6c8"
+          }
+        },
+        {
+          "seq": 43,
+          "time": "2026-12-21T13:57:41.676264Z",
+          "actor": "human",
+          "task": "planning",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "approved",
+          "detail": {
+            "kind": "plan",
+            "revision": 1,
+            "subject_hash": "5e15284192095938c06d94d8e33600b36e94e542f61c7cfa77aeef47371bf6c8",
+            "channel": "operator_command"
+          }
+        },
+        {
+          "seq": 44,
+          "time": "2026-12-21T13:57:41.732661Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "awaiting_human"
+          }
+        },
+        {
+          "seq": 45,
+          "time": "2026-12-21T13:57:41.751063Z",
+          "actor": "engine",
+          "task": "planning",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "plan_revision": 1
+          }
+        },
+        {
+          "seq": 46,
+          "time": "2026-12-21T13:57:41.759897Z",
+          "actor": "engine",
+          "task": "implement-expiration",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "implementation"
+          }
+        },
+        {
+          "seq": 47,
+          "time": "2026-12-21T13:59:27.805906Z",
+          "actor": "engine",
+          "task": "implement-expiration",
+          "attempt": 1,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "verify-module",
+            "command": "make verify-module MODULE=shortener",
+            "duration_ms": 11396,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 48,
+          "time": "2026-12-21T13:59:27.891739Z",
+          "actor": "human",
+          "task": "implement-expiration",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "requested",
+          "detail": {
+            "kind": "task",
+            "revision": 1,
+            "subject_hash": "ac24edd44c4b2f49adb67bf31a96a13a065ca68c170c38d107458c40cb0a8b24"
+          }
+        },
+        {
+          "seq": 49,
+          "time": "2026-12-21T14:01:56.486687Z",
+          "actor": "human",
+          "task": "implement-expiration",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "approved",
+          "detail": {
+            "kind": "task",
+            "revision": 1,
+            "subject_hash": "ac24edd44c4b2f49adb67bf31a96a13a065ca68c170c38d107458c40cb0a8b24",
+            "channel": "operator_command"
+          }
+        },
+        {
+          "seq": 50,
+          "time": "2026-12-21T14:01:56.538846Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "awaiting_human"
+          }
+        },
+        {
+          "seq": 51,
+          "time": "2026-12-21T14:01:56.693969Z",
+          "actor": "engine",
+          "task": "implement-expiration",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 4
+          }
+        },
+        {
+          "seq": 52,
+          "time": "2026-12-21T14:01:56.701961Z",
+          "actor": "engine",
+          "task": "test-expiration",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "testing"
+          }
+        },
+        {
+          "seq": 53,
+          "time": "2026-12-21T14:04:02.836604Z",
+          "actor": "engine",
+          "task": "test-expiration",
+          "attempt": 1,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "verify-module",
+            "command": "make verify-module MODULE=shortener",
+            "duration_ms": 14428,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 54,
+          "time": "2026-12-21T14:04:02.96112Z",
+          "actor": "engine",
+          "task": "test-expiration",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "duration_ms": 108418,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 5
+          }
+        },
+        {
+          "seq": 55,
+          "time": "2026-12-21T14:04:02.969208Z",
+          "actor": "engine",
+          "task": "document-expiration",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "documentation"
+          }
+        },
+        {
+          "seq": 56,
+          "time": "2026-12-21T14:05:02.188016Z",
+          "actor": "engine",
+          "task": "document-expiration",
+          "attempt": 1,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "verify-module",
+            "command": "make verify-module MODULE=shortener",
+            "duration_ms": 14034,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 57,
+          "time": "2026-12-21T14:05:02.299621Z",
+          "actor": "engine",
+          "task": "document-expiration",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "COMPLETED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "COMPLETED",
+            "duration_ms": 42583,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 2
+          }
+        },
+        {
+          "seq": 58,
+          "time": "2026-12-21T14:05:02.308606Z",
+          "actor": "engine",
+          "task": "review-correctness",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "review"
+          }
+        },
+        {
+          "seq": 59,
+          "time": "2026-12-21T14:05:02.316624Z",
+          "actor": "engine",
+          "task": "review-data-safety",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "review"
+          }
+        },
+        {
+          "seq": 60,
+          "time": "2026-12-21T14:06:03.937367Z",
+          "actor": "engine",
+          "task": "review-correctness",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "APPROVED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "APPROVED",
+            "duration_ms": 61516,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 4
+          }
+        },
+        {
+          "seq": 61,
+          "time": "2026-12-21T14:06:03.977192Z",
+          "actor": "engine",
+          "task": "review-data-safety",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "APPROVED",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "result_status": "APPROVED",
+            "duration_ms": 39579,
+            "model": "claude-sonnet-5-5",
+            "provider": "claude",
+            "findings": 3
+          }
+        },
+        {
+          "seq": 62,
+          "time": "2026-12-21T14:06:03.985206Z",
+          "actor": "engine",
+          "task": "release-readiness",
+          "attempt": 1,
+          "type": "task_started",
+          "outcome": "started",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "profile": "primary",
+            "provider": "claude",
+            "skill": "release"
+          }
+        },
+        {
+          "seq": 63,
+          "time": "2026-12-21T14:06:56.274173Z",
+          "actor": "engine",
+          "task": "release-readiness",
+          "attempt": 1,
+          "type": "verification",
+          "outcome": "passed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "stage": "make verify",
+            "duration_ms": 16860,
+            "exit_code": 0
+          }
+        },
+        {
+          "seq": 64,
+          "time": "2026-12-21T14:06:56.345777Z",
+          "actor": "human",
+          "task": "release-readiness",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "requested",
+          "detail": {
+            "kind": "release",
+            "revision": 1,
+            "subject_hash": "31332a69484c9b54d259926efaefc5d1f8219b01db4dfe42b54a8c79e7728bf3"
+          }
+        },
+        {
+          "seq": 65,
+          "time": "2026-12-21T14:21:55.916979Z",
+          "actor": "human",
+          "task": "release-readiness",
+          "attempt": 1,
+          "type": "approval",
+          "outcome": "approved",
+          "detail": {
+            "kind": "release",
+            "revision": 1,
+            "subject_hash": "31332a69484c9b54d259926efaefc5d1f8219b01db4dfe42b54a8c79e7728bf3",
+            "channel": "operator_command"
+          }
+        },
+        {
+          "seq": 66,
+          "time": "2026-12-21T14:21:55.968658Z",
+          "actor": "engine",
+          "type": "workflow_started",
+          "outcome": "resumed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "previous_status": "awaiting_human"
+          }
+        },
+        {
+          "seq": 67,
+          "time": "2026-12-21T14:21:56.018717Z",
+          "actor": "engine",
+          "task": "release-readiness",
+          "attempt": 1,
+          "type": "task_completed",
+          "outcome": "READY",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "model": "claude-sonnet-5-5",
+            "provider": "claude"
+          }
+        },
+        {
+          "seq": 68,
+          "time": "2026-12-21T14:21:56.026543Z",
+          "actor": "engine",
+          "type": "workflow_completed",
+          "outcome": "completed",
+          "origin": "REAL_PROVIDER",
+          "detail": {
+            "plan_revision": 1,
+            "release_subject_hash": "31332a69484c9b54d259926efaefc5d1f8219b01db4dfe42b54a8c79e7728bf3"
+          }
+        }
+      ]
+    }
+  ]
+}

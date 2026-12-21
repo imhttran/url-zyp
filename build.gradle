@@ -59,8 +59,19 @@ subprojects {
 
     tasks.withType(com.github.spotbugs.snom.SpotBugsTask).configureEach {
         reports {
-            html.required = true
+            // XML only: SpotBugs 4.10.5 attributes class stats to the first
+            // reporter, so an HTML report registered first leaves XML at 0 classes.
+            html.required = false
             xml.required = true
+        }
+        doLast {
+            def report = reports.xml.outputLocation.get().asFile
+            if (report.exists()) {
+                def match = report.text =~ /total_classes="(\d+)"/
+                if (match.find() && match.group(1) == "0") {
+                    throw new GradleException("SpotBugs analyzed 0 classes: ${report}")
+                }
+            }
         }
     }
 

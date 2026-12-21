@@ -15,6 +15,7 @@ var/
 *.ipr
 *.iws
 .vscode/
+.zed/
 .classpath
 .project
 .settings/

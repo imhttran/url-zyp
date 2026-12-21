@@ -1,0 +1,273 @@
+openapi: 3.0.3
+info:
+  title: URL shortener
+  version: 0.0.1-SNAPSHOT
+  description: >-
+    Create short links, follow them and read their click statistics. New links
+    expire after a service-wide lifetime (30 days by default). There is no
+    authentication or rate limiting.
+servers:
+  - url: http://localhost:8082
+paths:
+  /api/links:
+    post:
+      summary: Create a short link
+      description: >-
+        Without an alias, every successful call generates a new code, also for a URL
+        that was submitted before. With an alias, the link is stored under that
+        alias if it is valid and not already in use by any code or alias; codes and
+        aliases share one case-sensitive namespace. Unknown JSON fields are ignored.
+        Every new link gets a fixed expiresAt, its creation time plus the
+        configured lifetime; a request cannot set or override it.
+      operationId: createLink
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLinkRequest'
+            example:
+              url: https://example.com/docs?page=1
+      responses:
+        '201':
+          description: Link created and written to the store.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreatedLink'
+              example:
+                code: aB3xY9q
+                shortUrl: http://localhost:8082/aB3xY9q
+                url: https://example.com/docs?page=1
+                expiresAt: '2026-02-14T10:30:00.123456Z'
+        '400':
+          description: >-
+            Missing body, malformed JSON, content after the JSON value, non-object
+            body, or a missing, non-string or invalid url, or a url that cannot be
+            encoded as UTF-8 (for example an unpaired surrogate). Also returned when
+            alias is present, is not null, and is not a string, does not fully match
+            ^[A-Za-z0-9_-]{3,32}$, or is the reserved name error. These checks run
+            before the store is consulted. Nothing is stored.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: >-
+            The requested alias is already used by an existing link, either as a
+            generated code or as an alias, even when the url is the same. Expired
+            links keep their code or alias permanently, so it is still taken.
+            Nothing changes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: >-
+            The store could not be written, or no unused code was found. No link is
+            created and the alias, if any, remains free.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /{code}:
+    parameters:
+      - $ref: '#/components/parameters/Code'
+    get:
+      summary: Redirect to the stored URL and record a click
+      description: >-
+        For a live link, the click count and last access time are written to the
+        store before the response is sent. A link is expired from the instant of
+        its expiresAt onwards. Following a link never extends its lifetime.
+      operationId: followLink
+      responses:
+        '302':
+          description: Redirect to the stored URL.
+          headers:
+            Location:
+              $ref: '#/components/headers/Location'
+        '404':
+          description: Unknown code. Nothing changes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '410':
+          description: >-
+            The link has expired. No Location header is sent, no click is counted,
+            lastAccessedAt does not change and nothing is written to the store.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: >-
+            The click could not be written. No redirect is sent and the click count
+            does not change.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    head:
+      summary: Check a redirect without recording a click
+      operationId: checkLink
+      responses:
+        '302':
+          description: The link exists and has not expired.
+          headers:
+            Location:
+              $ref: '#/components/headers/Location'
+        '404':
+          description: Unknown code.
+        '410':
+          description: >-
+            The link has expired. No Location header is sent and nothing is
+            written to the store.
+  /api/links/{code}/stats:
+    parameters:
+      - $ref: '#/components/parameters/Code'
+    get:
+      summary: Read link statistics
+      description: >-
+        Reading statistics does not count as a click or extend the lifetime.
+        Statistics remain readable after a link has expired.
+      operationId: getLinkStats
+      responses:
+        '200':
+          description: Current statistics, for live and expired links.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LinkStats'
+              example:
+                code: aB3xY9q
+                url: https://example.com/docs?page=1
+                createdAt: '2026-01-15T10:30:00.123456Z'
+                clicks: 0
+                lastAccessedAt: null
+                expiresAt: '2026-02-14T10:30:00.123456Z'
+        '404':
+          description: Unknown code.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  parameters:
+    Code:
+      name: code
+      in: path
+      required: true
+      description: Case-sensitive short code or alias.
+      schema:
+        type: string
+  headers:
+    Location:
+      description: >-
+        The stored URL: every ASCII character is left unchanged (including
+        existing %XX escapes), and each non-ASCII character is percent-encoded as
+        its UTF-8 bytes in uppercase hex, without Unicode normalization.
+      schema:
+        type: string
+  schemas:
+    CreateLinkRequest:
+      type: object
+      required:
+        - url
+      properties:
+        url:
+          type: string
+          maxLength: 2048
+          description: >-
+            Absolute URL that java.net.URI can parse, with an http or https scheme
+            (any case) and a host. The limit is counted in UTF-16 code units. It is
+            stored as submitted.
+        alias:
+          type: string
+          nullable: true
+          pattern: '^[A-Za-z0-9_-]{3,32}$'
+          minLength: 3
+          maxLength: 32
+          description: >-
+            Optional caller-chosen code. Must fully match ^[A-Za-z0-9_-]{3,32}$ and
+            must not be the reserved name error, because /error is Spring Boot's own
+            route. Case-sensitive and unique across all generated codes and
+            aliases. Absent or null keeps the generated-code behavior; an empty
+            string is invalid. On success the returned code is the alias.
+    CreatedLink:
+      type: object
+      required:
+        - code
+        - shortUrl
+        - url
+        - expiresAt
+      properties:
+        code:
+          $ref: '#/components/schemas/ShortCode'
+        shortUrl:
+          type: string
+          description: Built from the scheme, host and port of the create request.
+        url:
+          type: string
+          description: The submitted URL.
+        expiresAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: >-
+            ISO-8601 UTC. The instant from which the link is expired. Null means a
+            legacy, non-expiring link; a newly created link always has a value.
+    LinkStats:
+      type: object
+      required:
+        - code
+        - url
+        - createdAt
+        - clicks
+        - lastAccessedAt
+        - expiresAt
+      properties:
+        code:
+          $ref: '#/components/schemas/ShortCode'
+        url:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+          description: ISO-8601 UTC.
+        clicks:
+          type: integer
+          format: int64
+          minimum: 0
+        lastAccessedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: ISO-8601 UTC. Null until the first click.
+        expiresAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: >-
+            ISO-8601 UTC. The instant from which the link is expired. Null means a
+            legacy link, stored before expiration existed, which never expires.
+    ShortCode:
+      type: string
+      pattern: '^[A-Za-z0-9_-]{1,32}$'
+      description: >-
+        A generated code of 7 characters from A-Z, a-z and 0-9, or a caller-chosen
+        alias matching ^[A-Za-z0-9_-]{3,32}$ (excluding reserved name error).
+        Codes and aliases are case-sensitive and share one namespace.
+    Error:
+      type: object
+      description: Spring Boot default error body.
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        status:
+          type: integer
+        error:
+          type: string
+        path:
+          type: string
