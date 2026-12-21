@@ -289,6 +289,38 @@ expect_failure "empty SKILL.md fails install" "$f"
 expect_failure "empty SKILL.md fails verify" "$f" --check
 assert_false "empty SKILL.md leaves .claude untouched" test -e "$f/.claude"
 
+# Malformed SKILL.md frontmatter.
+new_fixture
+f=$fixture
+printf 'No frontmatter here.\n' > "$f/.agents/skills/requirements/SKILL.md"
+expect_failure "SKILL.md without frontmatter fails install" "$f"
+expect_failure "SKILL.md without frontmatter fails verify" "$f" --check
+assert_false "invalid SKILL.md leaves .claude untouched" test -e "$f/.claude"
+
+new_fixture
+f=$fixture
+printf '%s\n' '---' 'name: testing' 'description: wrong name' '---' '' 'Fixture body.' > "$f/.agents/skills/review/SKILL.md"
+expect_failure "SKILL.md with mismatched frontmatter name fails verify" "$f" --check
+assert_output_contains "frontmatter name error is actionable" "frontmatter name"
+
+new_fixture
+f=$fixture
+printf '%s\n' '---' 'name: architecture' 'description: ' '---' '' 'Fixture body.' > "$f/.agents/skills/architecture/SKILL.md"
+expect_failure "SKILL.md with empty description fails verify" "$f" --check
+assert_output_contains "description error is actionable" "missing description"
+
+new_fixture
+f=$fixture
+printf '%s\n' '---' 'name: planning' 'description: fixture' '---' '' '   ' > "$f/.agents/skills/planning/SKILL.md"
+expect_failure "SKILL.md with empty body fails verify" "$f" --check
+assert_output_contains "body error is actionable" "empty body"
+
+new_fixture
+f=$fixture
+printf '%s\n' '---' 'name: release' 'description: unterminated' > "$f/.agents/skills/release/SKILL.md"
+expect_failure "SKILL.md with unterminated frontmatter fails verify" "$f" --check
+assert_output_contains "unterminated frontmatter error is actionable" "frontmatter not terminated"
+
 # Missing or empty CONTRACT.md.
 new_fixture
 f=$fixture
@@ -301,6 +333,12 @@ f=$fixture
 : > "$f/.agents/skills/CONTRACT.md"
 expect_failure "empty CONTRACT.md fails install" "$f"
 expect_failure "empty CONTRACT.md fails verify" "$f" --check
+
+new_fixture
+f=$fixture
+printf '   \n\t\n' > "$f/.agents/skills/CONTRACT.md"
+expect_failure "whitespace-only CONTRACT.md fails install" "$f"
+expect_failure "whitespace-only CONTRACT.md fails verify" "$f" --check
 
 # Read-only verification.
 new_fixture
@@ -326,6 +364,12 @@ expect_success "install before CLAUDE.md validation" "$f"
 printf '# no agent reference\n' > "$f/CLAUDE.md"
 expect_failure "verify fails when CLAUDE.md does not reference AGENTS.md" "$f" --check
 assert_output_contains "CLAUDE.md reference error is actionable" "does not reference AGENTS.md"
+
+new_fixture
+f=$fixture
+expect_success "install before CLAUDE.md path validation" "$f"
+printf 'See ../AGENTS.md.bak\n' > "$f/CLAUDE.md"
+expect_failure "verify rejects CLAUDE.md with only a misleading AGENTS.md path" "$f" --check
 
 new_fixture
 f=$fixture

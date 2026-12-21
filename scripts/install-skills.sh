@@ -60,6 +60,65 @@ resolve_dir() {
   (CDPATH= cd -P "$1" 2>/dev/null && pwd -P)
 }
 
+validate_skill_file() {
+  vsf_name=$1
+  vsf_file=$2
+  if ! vsf_error=$(awk -v want="$vsf_name" '
+    NR == 1 {
+      if ($0 != "---") {
+        bad = "missing frontmatter"
+      }
+      next
+    }
+    bad != "" { next }
+    !closed && $0 == "---" {
+      closed = 1
+      next
+    }
+    !closed {
+      line = $0
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+      if (line ~ /^name:/) {
+        name = substr(line, 6)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", name)
+      } else if (line ~ /^description:/) {
+        description = substr(line, 13)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", description)
+      }
+      next
+    }
+    {
+      if ($0 ~ /[^[:space:]]/) {
+        body = 1
+      }
+    }
+    END {
+      if (bad != "") {
+        print bad
+        exit 1
+      }
+      if (!closed) {
+        print "frontmatter not terminated"
+        exit 1
+      }
+      if (name != want) {
+        printf "frontmatter name is %s, expected %s\n", (name == "" ? "<empty>" : name), want
+        exit 1
+      }
+      if (description == "") {
+        print "missing description"
+        exit 1
+      }
+      if (!body) {
+        print "empty body"
+        exit 1
+      }
+    }
+  ' "$vsf_file"); then
+    fail "invalid canonical skill file .agents/skills/$vsf_name/SKILL.md: ${vsf_error:-unknown validation error}"
+  fi
+}
+
 validate_canonical() {
   [ -d "$canonical_root" ] || fail "canonical skills directory not found: .agents/skills"
   for name in $CANONICAL_SKILLS; do
@@ -70,11 +129,14 @@ validate_canonical() {
       fail "canonical skill file missing or not a regular file: .agents/skills/$name/SKILL.md"
     fi
     [ -s "$skill_file" ] || fail "canonical skill file is empty: .agents/skills/$name/SKILL.md"
+    validate_skill_file "$name" "$skill_file"
   done
   if [ -L "$contract" ] || [ ! -f "$contract" ]; then
     fail "shared contract missing or not a regular file: .agents/skills/CONTRACT.md"
   fi
-  [ -s "$contract" ] || fail "shared contract is empty: .agents/skills/CONTRACT.md"
+  if [ ! -s "$contract" ] || ! grep -q '[^[:space:]]' "$contract"; then
+    fail "shared contract is empty: .agents/skills/CONTRACT.md"
+  fi
 }
 
 validate_claude_paths() {
@@ -129,7 +191,7 @@ validate_claude_md() {
   if [ -L "$claude_md" ] || [ ! -f "$claude_md" ]; then
     fail "CLAUDE.md missing or not a regular file"
   fi
-  grep -q 'AGENTS\.md' "$claude_md" || fail "CLAUDE.md does not reference AGENTS.md"
+  grep -Eq '(^|[[:space:]@])AGENTS\.md([[:space:]]|$)' "$claude_md" || fail "CLAUDE.md does not reference AGENTS.md"
 }
 
 validate_canonical
