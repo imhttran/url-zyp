@@ -59,6 +59,63 @@ flowchart TD
     O -->|Verify, checkpoint, rollback, approved apply| W
 ```
 
+### Requirement 4 — workflow orchestration and evidence boundary
+
+- **How Requirement 4 is satisfied:** the deterministic Go engine owns an
+  explicit, validated dependency graph; entry/exit gates; sequential mutating
+  execution; bounded parallel read-only batches with dependency joins; persistent
+  atomic state and append-only events; cross-stage artifact context and lineage;
+  human approvals/clarifications bound to workflow, kind, task, revision, subject
+  hash, and per-checkpoint token; bounded retries; eligible provider fallback;
+  Git checkpoints and rollback; safe stop/resume; protected-path, write-scope,
+  secret, read-only, source-fingerprint, sandbox, and provider restrictions;
+  event-derived reliability metrics; and bounded dynamic replanning. Scenarios
+  A/B/C exercise the lifecycle, parallelism, approvals, clarifications, retries,
+  fallback, rollback, replanning, and stop/resume; the clause-by-clause matrix and
+  references are in `docs/ASSESSMENT.md` under **Critical Differentiator —
+  Workflow Orchestration Requirement Coverage**.
+- **Upstream-change replanning verification:** `finishTask` compares a rerun
+  seed task's artifact digest with `State.PlanUpstream` and calls `triggerReplan`
+  independently of a review returning `CHANGES_REQUIRED`;
+  `completePendingClarification` reruns `requirements` after a downstream
+  clarification. Deterministic tests `TestClarificationDuringImplementationReplansUpstream`
+  and `TestUpstreamArtifactChangeReplansWithGovernance` (subtests covering fresh
+  approval, blocked downstream work, revised graph execution, preserved lineage,
+  and the two-revision limit) pass; `TestReviewReplanAndLimit` provides the
+  review-driven contrast. Replanning validates the revised graph, invalidates
+  revision-1 approvals/tokens, requires fresh plan approval, keeps prior
+  artifacts/decisions/events, and is bounded at two plan revisions. Limitation:
+  the current trigger requires an upstream seed task rerun (currently
+  `requirements` via clarification); there is no external artifact-replacement
+  watcher or API, and no applied scenario exercises an upstream-digest replan.
+- **Local audit traceability vs enterprise immutable auditing:** atomic
+  `state.json`, append-only fsynced `events.jsonl`, hashed artifacts, approval
+  records, and clarification records provide local structured audit and
+  traceability. They are not WORM storage, tamper-proof compliance records,
+  enterprise RBAC/SSO, or distributed immutability; the sanitized evidence export
+  intentionally omits raw prompts/transcripts, tokens, provider output, workspace
+  copies, and Git checkpoint commit IDs. No database, cryptographic audit
+  infrastructure, or external compliance platform was added.
+- **Production-quality engineering vs production-ready deployment:** the
+  engineering evidence includes maintainable Go/Java code, OpenAPI and usage
+  documentation, 149 JUnit 5 tests, 68 deterministic Go tests with race
+  detection, 71 setup-script assertions, concurrent/persistence/error tests,
+  SpotBugs (0 findings), Spotless/gofmt/go vet, JaCoCo, and reproducible
+  Makefile/Gradle Wrapper builds. This is not production-ready deployment: the
+  shortener has no authentication, rate/body limits, distributed persistence,
+  horizontal scaling, CDN/WAF, or deployment infrastructure; the orchestrator is
+  a local single-writer prototype without distributed locking, RBAC/SSO, WORM
+  auditing, or a dashboard. Real-provider execution is nondeterministic,
+  quota-dependent, and macOS-only for sandboxed verification.
+- **Remaining material limitations:** local single-writer state and audit
+  (gitignored `var/`); Git checkpoint commit IDs absent from sanitized evidence;
+  upstream replanning verified deterministically rather than by an applied
+  scenario; prototype compliance controls without certification; deprecated
+  allow-by-default macOS `sandbox-exec` with post-apply code unsandboxed;
+  forward-only shortener store with permanent expired-record retention and
+  wall-clock expiry; and historical metric accounting caveats preserved without
+  rewriting records.
+
 ### What was intentionally excluded
 
 | Deferred capability                                    | Reason for exclusion                                                                               |
@@ -193,6 +250,16 @@ The following results are recorded in the assessment report for the frozen submi
 Real-provider executions, deterministic mocks, and controlled fault injections are identified separately in the assessment evidence. Historical verification results are distinguished from checks rerun during final submission.
 
 Live-provider scenarios, preflight, provider smoke tests, and opt-in sandbox integration were not rerun during the migration to the final submission repository; prior results are documented. The separate optional Scenario B out-of-scope fault workflow was not executed. EGM review used document-reviewer agents against the implementation rather than a native code-review lifecycle. Historical metrics retain documented pre-fix accounting artifacts.
+
+The final evidence-closure candidate re-ran `make setup`, `make verify-skills`,
+and `make verify` (exit 0): 71 setup-script assertions passed; 68 top-level Go
+test functions passed with race detection and 64.4% statement coverage; 149
+JUnit 5 tests passed with 0 failures/errors/skips; SpotBugs reported 0 findings;
+Spotless, gofmt, go vet, JaCoCo, and bootJar passed; the new
+`TestUpstreamArtifactChangeReplansWithGovernance` passed both subtests. A fresh
+clone of the candidate commit also passed `make setup` and `make verify`. The
+historical scenario evidence was not modified; see `docs/ASSESSMENT.md` for the
+Requirement 4 clause matrix, lineage, and limitations.
 
 All shortener business functionality was produced by provider workflows and applied after release approval. Later orchestrator security/reliability fixes and final documentation reconciliation were made by the supervising coding agent and are not presented as scenario provider executions.
 
