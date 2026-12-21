@@ -3,6 +3,7 @@
 Single authoritative instruction source for all coding agents. `CLAUDE.md` contains only
 `@AGENTS.md`. Requirements/architecture: [docs/PRD.md](docs/PRD.md). Tasks, traceability,
 and verification: [docs/PLAN.md](docs/PLAN.md). Decisions: [docs/DECISIONS.md](docs/DECISIONS.md).
+Git workflow: [docs/GIT-WORKFLOW.md](docs/GIT-WORKFLOW.md).
 Setup/commands: [README.md](README.md). Do not duplicate their contents here.
 
 ## 1. Project overview and current phase
@@ -138,7 +139,32 @@ deepseek-v4.1-flash:1214-cloud`, configurable, existing Ollama authentication), 
 
 ## 9. Git
 
-- Conventional Commits: `type: short imperative summary`. The assessment uses two consolidated commits, made only when the user asks: a planning/design commit (cleanup, skills, `docs/PRD.md`, `docs/PLAN.md`, `docs/DECISIONS.md`) and an implementation commit (implementation code/tests/docs and updates to `docs/DECISIONS.md`). No intermediate commits; do not commit during planning. Workspace checkpoints under `var/` are separate. Do not push, add remotes, open PRs, rewrite published history, or force-push unless explicitly requested.
+- Follow [docs/GIT-WORKFLOW.md](docs/GIT-WORKFLOW.md). `main` is the protected, stable
+  integration branch: do not implement changes or create commits directly on `main`, do
+  not push directly to `main`, and enter `main` only through a pull request. Never bypass
+  repository rulesets, Git hooks, required checks, or review requirements; never
+  force-push or rewrite shared history. Stop at merge readiness unless explicitly
+  authorized to merge.
+- Create a dedicated branch for each issue or approved work package from the latest
+  verified `origin/main` unless an approved dependency requires another branch, using
+  `feat|fix|refactor|docs|test|chore/<issue-number>-<description>`. Keep unrelated
+  changes out of the branch and pull request; pull requests include the related issue,
+  change summary, acceptance criteria covered, verification results, known limitations,
+  and security or architectural impact where applicable.
+- Workspace isolation: each mutating agent or workflow owns its branch and dedicated Git
+  worktree or isolated workspace; do not share a mutable checkout between independently
+  executing agents, switch branches in another agent's worktree, or stash, reset, clean,
+  or delete another agent's work without authorization. Read-only reviews may use an
+  immutable commit or existing verified baseline. Automated dispatch must never implement
+  directly in the primary checkout or bypass protected-branch policy, and worktree
+  cleanup follows [docs/GIT-WORKFLOW.md](docs/GIT-WORKFLOW.md). The runtime
+  orchestrator's documented isolated workspace copy under `var/workspaces/<id>` with its
+  external Git directory is the current D6 implementation boundary, not an OS security
+  boundary; see [docs/PRD.md](docs/PRD.md) §4 and [docs/DECISIONS.md](docs/DECISIONS.md) D6.
+- Conventional Commits: `type: short imperative summary`. Historical assessment commits
+  (`planning`, `implementation`) and workspace checkpoints under `var/` remain as
+  documented in [docs/GRADER-NOTE.md](docs/GRADER-NOTE.md); runtime checkpoints are never
+  committed.
 - Hooks: `make install-hooks` (also part of `make setup`) sets repository-local
   `core.hooksPath=.githooks` without modifying global Git configuration. Both hooks
   run from the repository root.
