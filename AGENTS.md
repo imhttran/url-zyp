@@ -58,6 +58,8 @@ deepseek-v4.1-flash:1214-cloud`, configurable, existing Ollama authentication), 
   `planning`, `implementation`, `testing`, `review`, `documentation`, `release`.
 - `.claude/skills/<name>` are relative symlinks to canonical directories. Never duplicate
   skill content or add skills outside the canonical eight. Read applicable skills first.
+  `make install-skills` creates missing symlinks without overwriting conflicts;
+  `make verify-skills` validates the canonical skills and symlinks read-only.
 - EGM or another external reviewer is optional, read-only independent review; not a
   runtime dependency. Do not install, port, or embed EGM internals or couple project
   approvals to EGM. Each provider task runs in a fresh context; same-context review is
@@ -66,6 +68,9 @@ deepseek-v4.1-flash:1214-cloud`, configurable, existing Ollama authentication), 
 ## 5. Build and verification
 
 - Use the root Makefile (`make help`); `MODULE` defaults to `orchestrator`.
+- Fresh-clone setup: `make setup` runs `make install-hooks`, `make install-skills`, and
+  `make verify-skills` in order and stops on the first failure; `make verify` includes
+  `verify-skills`.
 - Development: `make test-module MODULE=...` or targeted `go test`/Gradle tests.
   Final delivery: `make verify` (all gates, both applications). Report what was actually
   run and observed; if it could not run, say why.
@@ -134,7 +139,8 @@ deepseek-v4.1-flash:1214-cloud`, configurable, existing Ollama authentication), 
 ## 9. Git
 
 - Conventional Commits: `type: short imperative summary`. The assessment uses two consolidated commits, made only when the user asks: a planning/design commit (cleanup, skills, `docs/PRD.md`, `docs/PLAN.md`, `docs/DECISIONS.md`) and an implementation commit (implementation code/tests/docs and updates to `docs/DECISIONS.md`). No intermediate commits; do not commit during planning. Workspace checkpoints under `var/` are separate. Do not push, add remotes, open PRs, rewrite published history, or force-push unless explicitly requested.
-- Hooks: `make install-hooks` sets repository-local `core.hooksPath=.githooks` without
-  modifying global Git configuration. Both hooks run from the repository root.
+- Hooks: `make install-hooks` (also part of `make setup`) sets repository-local
+  `core.hooksPath=.githooks` without modifying global Git configuration. Both hooks
+  run from the repository root.
   `pre-commit` checks only the staged index for whitespace errors and conflict markers
   without modifying or restaging files; `pre-push` runs `make verify`.

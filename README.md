@@ -63,11 +63,30 @@ root Gradle project only holds shared Java build configuration for `shortener`.
 
 ## Project setup and build
 
+From a fresh clone, configure repository-local Git hooks and Claude Code skill
+symlinks, then run the complete verification suite:
+
 ```sh
-make install-hooks   # once per clone: configure repository-local Git hooks
+make setup
+make verify
+```
+
+`make setup` runs `make install-hooks`, `make install-skills`, and
+`make verify-skills` in order and stops on the first failure. It does not
+download dependencies, authenticate providers, modify global configuration, or
+contact AI providers.
+
+| Target                | Purpose                                            |
+| --------------------- | -------------------------------------------------- |
+| `make setup`          | Configure repository-local hooks and Claude skills |
+| `make install-hooks`  | Install repository-local Git hooks                 |
+| `make install-skills` | Install missing Claude skill symlinks              |
+| `make verify-skills`  | Validate canonical skills and Claude symlinks      |
+| `make verify`         | Run the complete verification suite                |
+
+```sh
 make help            # list targets
 make build           # build orchestrator/bin/orchestrator and the shortener jar
-make verify          # complete quality gates for both applications
 ```
 
 Run orchestrator commands from the repository root; runtime state is written under
@@ -349,9 +368,11 @@ design, and supports safe stop/resume with persistent state and preserved budget
 ## Verification
 
 ```sh
-make verify                                   # Go and Java gates for both applications
+make verify                                   # skill checks, setup tests, and Go/Java gates
 make verify-module MODULE=orchestrator        # gofmt, go vet, go test -race, coverage, build
 make verify-module MODULE=shortener           # Gradle build: tests, Spotless, SpotBugs, JaCoCo
+make verify-skills                            # read-only canonical skill and symlink validation
+make test-scripts                             # tests for repository setup scripts
 make test                                     # tests only
 make format                                   # go fmt + Spotless apply
 make smoke                                    # opt-in RUN_PROVIDER_SMOKE=1 read-only provider smoke

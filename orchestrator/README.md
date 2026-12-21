@@ -65,7 +65,7 @@ limits or an environment constraint; **Planned** means not implemented today.
 From the current repository root:
 
 ```sh
-make install-hooks       # optional: configure repository-local Git hooks
+make setup               # configure repository-local Git hooks and Claude skill symlinks
 make help                # list Makefile targets
 make build               # builds orchestrator/bin/orchestrator and the shortener jar
 ./orchestrator/bin/orchestrator help
