@@ -384,6 +384,32 @@ read-only, and cover both profiles. The sandbox integration test is opt-in,
 macOS-only, and runs unsandboxed warm-up plus sandboxed `make verify-module
 MODULE=shortener` and `make verify` against an isolated copy of the repository.
 
+## Running workflows with Detent
+
+New work can run through standalone [Detent](https://github.com/imhttran/Detent), which
+reads [detent.json](detent.json). Install and configure Detent from its own README, then
+run it from this repository's root:
+
+```sh
+detent preflight
+detent run --issue imhttran/url-zyp#<number> --approval-policy standard
+```
+
+`detent.json` calls the Makefile targets above. Its choices that are not obvious:
+
+- **Gradle home:** Java ignores the `HOME` that Detent sets, so Gradle would use
+  `~/.gradle`, which the sandbox denies. Each command passes
+  `--gradle-user-home "$(HOME)/.gradle"`, expanded by Make to Detent's per-workflow
+  cache. That cache is outside the workspace that agents can edit.
+- **Warm-up:** `warm` runs `make build` once, unsandboxed and with network access, to
+  download Gradle and its dependencies. All later commands run offline.
+- **Write scopes:** workflows may change the shortener's sources, tests, and API docs,
+  plus `README.md` and the PRD, plan, and decisions. Build files, `orchestrator/`,
+  scenarios, and submission evidence are protected, so a change that needs a new
+  dependency requires a separate maintainer pull request first.
+
+This configuration has been verified on macOS only.
+
 ## Final assessment report and evidence
 
 - [docs/ASSESSMENT.md](docs/ASSESSMENT.md): the single final assessment report with

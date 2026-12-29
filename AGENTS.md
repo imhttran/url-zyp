@@ -6,12 +6,20 @@ and verification: [docs/PLAN.md](docs/PLAN.md). Decisions: [docs/DECISIONS.md](d
 Git workflow: [docs/GIT-WORKFLOW.md](docs/GIT-WORKFLOW.md).
 Setup/commands: [README.md](README.md). Do not duplicate their contents here.
 
+If this repository is checked out inside a parent workspace that has its own `AGENTS.md`,
+follow that file too; this file takes precedence for repository-specific rules.
+
 ## 1. Project overview and current phase
 
 - Current phase: **implementation complete; scenarios demonstrated and final
   verification recorded** (see [docs/ASSESSMENT.md](docs/ASSESSMENT.md)).
-- Implementation follows the approved plan in [docs/PLAN.md](docs/PLAN.md); any
-  remaining delivery action is the owner-authorized final commit.
+- The approved plan in [docs/PLAN.md](docs/PLAN.md) is delivered. New work starts from a
+  GitHub issue and follows [docs/GIT-WORKFLOW.md](docs/GIT-WORKFLOW.md).
+- Governed workflows for new work run with standalone
+  [Detent](https://github.com/imhttran/Detent), configured by [detent.json](detent.json)
+  (see [README.md](README.md#running-workflows-with-detent)). The embedded `orchestrator/`
+  is Detent's predecessor, kept as an assessment artifact: do not copy Detent code or
+  features into it.
 - `orchestrator/`: Go standard-library module (`assessment/orchestrator`), lightweight
   CLI orchestrator. Port 8081 only if an HTTP interface is later explicitly justified.
 - `shortener/`: Java 21 / Spring Boot module (`:shortener`, port 8082); business
@@ -61,6 +69,8 @@ deepseek-v4.1-flash:1214-cloud`, configurable, existing Ollama authentication), 
   skill content or add skills outside the canonical eight. Read applicable skills first.
   `make install-skills` creates missing symlinks without overwriting conflicts;
   `make verify-skills` validates the canonical skills and symlinks read-only.
+- These skills serve the embedded orchestrator. Standalone Detent loads its own skills;
+  do not sync the two sets.
 - EGM or another external reviewer is optional, read-only independent review; not a
   runtime dependency. Do not install, port, or embed EGM internals or couple project
   approvals to EGM. Each provider task runs in a fresh context; same-context review is
@@ -125,8 +135,8 @@ deepseek-v4.1-flash:1214-cloud`, configurable, existing Ollama authentication), 
 
 - Preserve user-owned changes and other agents' work. Never revert, overwrite, or restage
   changes you did not make; check `git status` and the target before editing. Touch only
-  files your task needs. Stay inside this repository; do not modify global Git or agent
-  configuration.
+  files your task needs. Stay inside this repository and its registered worktrees; do not
+  modify global Git or agent configuration.
 - Keep the tree free of build outputs, IDE files, runtime state, and temporary artifacts.
   Implemented orchestration workspaces must isolate agent edits from the main tree.
 - Update existing documents; do not create task-specific evidence documents, redundant
