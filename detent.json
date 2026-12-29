@@ -1,0 +1,54 @@
+{
+  "verification": {
+    "warm": ["make", "build", "GRADLE_FLAGS=--gradle-user-home \"$(HOME)/.gradle\" --no-daemon"],
+    "format": ["make", "format", "GRADLE_FLAGS=--gradle-user-home \"$(HOME)/.gradle\" --offline --no-daemon"],
+    "verify": ["make", "verify-module", "MODULE=shortener", "GRADLE_FLAGS=--gradle-user-home \"$(HOME)/.gradle\" --offline --no-daemon"],
+    "verify_all": ["make", "verify", "GRADLE_FLAGS=--gradle-user-home \"$(HOME)/.gradle\" --offline --no-daemon"],
+    "infrastructure_patterns": [
+      "org.gradle.wrapper.GradleWrapperMain",
+      "Unable to access jarfile",
+      "Could not create parent directory for lock file",
+      "Could not connect to the Gradle daemon",
+      "Could not install Gradle distribution",
+      "No cached version"
+    ]
+  },
+  "reports": [
+    "shortener/build/reports/tests/test/index.html",
+    "shortener/build/reports/jacoco/test/html/index.html",
+    "shortener/build/reports/spotbugs/main.xml",
+    "shortener/build/reports/spotbugs/test.xml"
+  ],
+  "authorized_write_scopes": [
+    "shortener/src/",
+    "shortener/README.md",
+    "shortener/openapi.yaml",
+    "README.md",
+    "docs/PRD.md",
+    "docs/PLAN.md",
+    "docs/DECISIONS.md"
+  ],
+  "protected_paths": [
+    ".java-version",
+    "build.gradle",
+    "settings.gradle",
+    "gradlew",
+    "gradlew.bat",
+    "gradle/",
+    "shortener/build.gradle",
+    "orchestrator/",
+    "scenarios/",
+    "docs/ASSESSMENT.md",
+    "docs/GRADER-NOTE.md",
+    "docs/GIT-WORKFLOW.md",
+    "docs/evidence/"
+  ],
+  "brownfield_paths": ["shortener/src/main/java/"],
+  "planning_constraints": [
+    {
+      "name": "Behavior changes include automated tests",
+      "when_writing": ["shortener/src/main/"],
+      "requires": ["shortener/src/test/"]
+    }
+  ]
+}
