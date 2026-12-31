@@ -5,18 +5,19 @@ Architectural and planning decisions for the clean-sheet assessment design. Requ
 | ID  | Decision                                                                                  | Status                                 |
 | --- | ----------------------------------------------------------------------------------------- | -------------------------------------- |
 | D1  | Clean-sheet planning; planning phase stops before implementation                          | Accepted (implemented; phase complete) |
-| D2  | Two independent applications with a root Makefile                                         | Accepted (implemented)                 |
-| D3  | Single Go standard-library CLI orchestrator                                               | Accepted (implemented)                 |
-| D4  | Local JSON state and JSONL event log; metrics from events                                 | Accepted (implemented)                 |
-| D5  | CLI human approval and clarification checkpoints                                          | Accepted (implemented)                 |
-| D6  | Git-backed isolated workspace copy for changes, checkpoints, and rollback                 | Accepted (implemented)                 |
-| D7  | Claude Code one-shot `-p` execution with primary/fallback profiles and deterministic mock | Accepted (implemented)                 |
-| D8  | Engine-owned deterministic verification and policy gates                                  | Accepted (implemented)                 |
-| D9  | Bounded retries/fallback/rollback, safe stop/resume, and controlled replanning            | Accepted (implemented)                 |
-| D10 | Canonical lifecycle skills; EGM external and optional                                     | Accepted (implemented)                 |
+| D2  | Two independent applications with a root Makefile                                         | Superseded in part by D14              |
+| D3  | Single Go standard-library CLI orchestrator                                               | Superseded by D14                      |
+| D4  | Local JSON state and JSONL event log; metrics from events                                 | Superseded by D14                      |
+| D5  | CLI human approval and clarification checkpoints                                          | Superseded by D14                      |
+| D6  | Git-backed isolated workspace copy for changes, checkpoints, and rollback                 | Superseded by D14                      |
+| D7  | Claude Code one-shot `-p` execution with primary/fallback profiles and deterministic mock | Superseded by D14                      |
+| D8  | Engine-owned deterministic verification and policy gates                                  | Superseded in part by D14              |
+| D9  | Bounded retries/fallback/rollback, safe stop/resume, and controlled replanning            | Superseded by D14                      |
+| D10 | Canonical lifecycle skills; EGM external and optional                                     | Superseded in part by D14              |
 | D11 | Shortener foundation built out through scenarios; scope exclusions                        | Accepted (implemented)                 |
 | D12 | Claude Agent Teams is development-time only, never a runtime dependency                   | Accepted                               |
 | D13 | Scenario C expiration policy and forward-only store compatibility                         | Accepted (implemented)                 |
+| D14 | Retire the embedded orchestrator                                                          | Accepted (implemented)                 |
 
 ## D1: Clean-sheet planning; planning phase stops before implementation
 
@@ -119,3 +120,11 @@ Architectural and planning decisions for the clean-sheet assessment design. Requ
 - **Rationale:** Preserves existing data and non-expired behavior, keeps expiration deterministic and restart-safe, avoids new dependencies/schedulers/classes, and matches all five owner clarification decisions.
 - **Consequences:** Expired records grow the single JSON store indefinitely and names cannot be reused; expiry depends on the wall clock (a backward clock step can revive a link); backward/downgrade compatibility requires restoring an older store backup.
 - **Implementation notes (2026-12-31):** Store loading rejects duplicate JSON keys, unknown or missing entry fields, non-integer or negative `clicks`, and malformed timestamps. Stored timestamps (`createdAt`, non-null `lastAccessedAt`, non-null `expiresAt`) must be ISO-8601 instant strings; numeric timestamps are rejected. Legacy entries with missing or `null` `expiresAt` still load and are not rewritten.
+
+## D14: Retire the embedded orchestrator
+
+- **Context:** Standalone [Detent](https://github.com/imhttran/Detent) runs this repository's governed workflows; pull request #35 was the first it delivered. The embedded Go orchestrator, its predecessor, no longer had a runtime role, but the pre-push hook, `make verify`, CI, and Detent's release gate still built and race-tested it. Nothing in the shortener depended on it.
+- **Decision:** Remove `orchestrator/`, the eight lifecycle skills (`.agents/`, `.claude/skills/`), and their installer scripts from `main` ([issue #36](https://github.com/imhttran/url-zyp/issues/36)). The shortener is the only module and `make verify` is the only full gate, used by CI, the pre-push hook, and both Detent verification commands. The tag `submission-v1` (`b5bab7f`) is the archive; there is no archive directory or branch.
+- **Supersedes:** D3–D7 and D9 entirely. D2 for the second application; the Java stack, Gradle, and root Makefile parts stay. D8 for the embedded engine; the rule that deterministic gates, not agents, decide verification stays and Detent enforces it. D10 for the canonical skills; `CLAUDE.md` stays `@AGENTS.md`, and external review stays optional, read-only, and never an approval authority. The text of those decisions is kept as the historical record.
+- **Rationale:** One orchestrator, one skill set, and one toolchain. Verification time goes only to code that changes, and Git already preserves the submission.
+- **Consequences:** Go is no longer needed to build or verify this repository. The lifecycle skills are no longer available to interactive Claude Code sessions here. Assessment evidence stays on `main` unchanged, and its orchestrator paths and commands resolve only at the tag. Rollback is a revert of the pull request; no data or runtime state migrates.

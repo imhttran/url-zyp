@@ -2,10 +2,6 @@
 .gradle/
 build/
 
-# Go
-orchestrator/bin/
-orchestrator/coverage.out
-
 # Runtime state, events, workspaces, artifacts (required at runtime, never committed)
 var/
 

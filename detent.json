@@ -2,7 +2,7 @@
   "verification": {
     "warm": ["make", "build", "GRADLE_FLAGS=--gradle-user-home \"$(HOME)/.gradle\" --no-daemon"],
     "format": ["make", "format", "GRADLE_FLAGS=--gradle-user-home \"$(HOME)/.gradle\" --offline --no-daemon"],
-    "verify": ["make", "verify-module", "MODULE=shortener", "GRADLE_FLAGS=--gradle-user-home \"$(HOME)/.gradle\" --offline --no-daemon"],
+    "verify": ["make", "verify", "GRADLE_FLAGS=--gradle-user-home \"$(HOME)/.gradle\" --offline --no-daemon"],
     "verify_all": ["make", "verify", "GRADLE_FLAGS=--gradle-user-home \"$(HOME)/.gradle\" --offline --no-daemon"],
     "infrastructure_patterns": [
       "org.gradle.wrapper.GradleWrapperMain",
@@ -36,7 +36,6 @@
     "gradlew.bat",
     "gradle/",
     "shortener/build.gradle",
-    "orchestrator/",
     "scenarios/",
     "docs/ASSESSMENT.md",
     "docs/GRADER-NOTE.md",

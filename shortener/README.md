@@ -9,8 +9,8 @@ Run these from the repository root.
 
 ```sh
 ./gradlew :shortener:build                  # compile, test and quality checks
-make verify-module MODULE=shortener         # the same from a clean build
-./gradlew :shortener:bootRun                # or: make run MODULE=shortener
+make verify                                 # the same from a clean build
+./gradlew :shortener:bootRun                # or: make run
 java -jar shortener/build/libs/shortener-0.0.1-SNAPSHOT.jar   # after a build
 ```
 
