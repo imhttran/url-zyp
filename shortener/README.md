@@ -36,10 +36,14 @@ java -jar shortener/build/libs/shortener-0.0.1-SNAPSHOT.jar \
 
 - A missing file means an empty store. Missing parent directories are created.
 - Startup fails, leaving the file unchanged, if it is unreadable or corrupt: empty,
-  truncated, not valid JSON, or with invalid content such as unknown or missing
-  fields, duplicate codes, negative clicks, an invalid URL or a malformed
-  timestamp. Only `expiresAt` may be absent (see [Expiration](#expiration)).
-  Repair or move the file to start again.
+  truncated, not valid JSON, duplicate JSON keys, or an entry with unknown or
+  missing fields, a duplicate code, an invalid URL or code, a malformed timestamp,
+  or `clicks` that is not a non-negative integer. Only `expiresAt` may be absent;
+  `lastAccessedAt` must be present but may be `null` (see
+  [Expiration](#expiration)). Stored timestamps (`createdAt`, non-null
+  `lastAccessedAt`, non-null `expiresAt`) must be ISO-8601 instant strings such as
+  `2026-01-15T10:30:00Z`; numbers and other formats are rejected. Repair or move
+  the file to start again.
 - Each write goes to a temporary file in the same directory, which is flushed and
   then atomically moved over the store. The filesystem must support atomic moves.
 - If a write fails, the request returns `500`, the previous file is kept and the
