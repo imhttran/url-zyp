@@ -1,5 +1,7 @@
 # Plan: Implementation, Verification, and Assessment Traceability
 
+> **Historical (D14, 2026-12-31):** the embedded orchestrator described here was retired from `main`; its source is preserved at tag [`submission-v1`](https://github.com/imhttran/url-zyp/tree/submission-v1). This plan is complete and kept as a record: its orchestrator tasks and `MODULE=` commands apply only at the tag, and the current commands are in the [README](../README.md). See [D14](DECISIONS.md#d14-retire-the-embedded-orchestrator).
+
 - Status: **implementation complete; scenarios demonstrated; final verification recorded**
 - Implementation tasks T0–T8 below are complete and were authorized by the owner. Actual evidence is in [ASSESSMENT](ASSESSMENT.md).
 - Related: [PRD](PRD.md), [DECISIONS](DECISIONS.md), [README](../README.md), [AGENTS](../AGENTS.md).
