@@ -55,7 +55,8 @@ follow that file too; this file takes precedence for repository-specific rules.
   same commit.
 - Independent review is read-only and runs in a fresh context; same-context review is
   self-review and never labeled independent. EGM or another external reviewer is
-  optional and never an approval authority. Report provenance honestly.
+  optional and never an approval authority; do not install, port, or embed EGM internals.
+  Report provenance honestly.
 
 ## 4. Autonomous execution policy
 
@@ -74,8 +75,8 @@ follow that file too; this file takes precedence for repository-specific rules.
 
 - Never commit or log secrets. Provider credentials stay in provider configuration;
   never modify global Claude, Ollama, or Detent configuration.
-- Never use provider retry or fallback to bypass approvals, security policy, or
-  verification failures.
+- Never use provider retry or fallback to bypass approvals, security policy,
+  verification failures, or retry budgets.
 - High-impact actions (destructive changes, scope expansion, security-sensitive or
   high-impact architecture changes, release/deployment) need a human approval checkpoint
   bound to workflow id, plan revision, checkpoint kind, and subject hash. Agents cannot

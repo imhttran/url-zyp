@@ -1,6 +1,6 @@
 # PRD: Lightweight Agentic Software Engineering Orchestrator
 
-> **Historical (D14, 2026-12-31):** the embedded orchestrator described here was retired from `main`; its source is preserved at tag [`submission-v1`](https://github.com/imhttran/url-zyp/tree/submission-v1). The orchestrator sections are kept as a record, and [§3.5](#35-shortener-scope-verified-behavior) is the current shortener scope. See [D14](DECISIONS.md#d14-retire-the-embedded-orchestrator).
+> **Historical (D14, 2026-12-31):** the embedded orchestrator described here was retired from `main`; its source is preserved at tag [`submission-v1`](https://github.com/imhttran/url-zyp/tree/submission-v1). The orchestrator sections are kept as a record, and [§3.5](#35-shortener-scope-verified-behavior) is the current shortener scope; the shortener data limitations in §4 also still apply. See [D14](DECISIONS.md#d14-retire-the-embedded-orchestrator).
 
 - Status: **implementation complete; scenarios demonstrated and verified** (see [ASSESSMENT](ASSESSMENT.md))
 - Scope: requirements and architecture derived directly from the original assessment brief. Implementation follows [PLAN](PLAN.md) after planning approval.
