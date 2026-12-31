@@ -270,9 +270,10 @@ final class LinkStore {
       url = value;
     }
 
+    /** Parsed from text because Jackson's Instant reader would also accept a bare number. */
     @JsonProperty("createdAt")
-    void createdAt(Instant value) {
-      createdAt = value;
+    void createdAt(String value) {
+      createdAt = value == null ? null : Instant.parse(value);
     }
 
     @JsonProperty("clicks")
@@ -280,9 +281,10 @@ final class LinkStore {
       clicks = value;
     }
 
+    /** Parsed from text because Jackson's Instant reader would also accept a bare number. */
     @JsonProperty("lastAccessedAt")
-    void lastAccessedAt(Instant value) {
-      lastAccessedAt = value;
+    void lastAccessedAt(String value) {
+      lastAccessedAt = value == null ? null : Instant.parse(value);
       hasLastAccessedAt = true;
     }
 

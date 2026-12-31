@@ -30,10 +30,12 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -369,6 +371,7 @@ class LinkExpirationTest {
       }
       assertEquals(4, app.stats("missing").get("clicks").longValue());
     }
+    assertOnlyStoreFile();
   }
 
   /** Each value is the raw JSON following the other fields of an otherwise valid entry. */
@@ -397,6 +400,24 @@ class LinkExpirationTest {
     assertThrows(Exception.class, () -> start("1h").close());
 
     assertArrayEquals(before, Files.readAllBytes(file()));
+  }
+
+  static List<LinkStoreFixtures.Fixture> malformedEntryFixtures() {
+    return LinkStoreFixtures.startupInvalidEntryFixtures();
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("malformedEntryFixtures")
+  void malformedEntryFailsStartupWithoutRewritingStore(LinkStoreFixtures.Fixture fixture)
+      throws IOException {
+    byte[] before = fixture.json().getBytes(StandardCharsets.UTF_8);
+    Files.write(file(), before);
+
+    assertThrows(Exception.class, () -> start("1h").close());
+
+    assertArrayEquals(before, Files.readAllBytes(file()));
+    assertEquals(0, writeAttempts.get());
+    assertOnlyStoreFile();
   }
 
   @Test
@@ -442,6 +463,12 @@ class LinkExpirationTest {
 
   private Path file() {
     return directory.resolve("links.json");
+  }
+
+  private void assertOnlyStoreFile() throws IOException {
+    try (Stream<Path> files = Files.list(directory)) {
+      assertEquals(List.of(file().getFileName()), files.map(path -> path.getFileName()).toList());
+    }
   }
 
   private LinkStore store(Path file, Duration ttl, CodeGenerator codes) {
